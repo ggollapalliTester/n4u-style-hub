@@ -1,0 +1,23 @@
+rules_version = '2';
+
+// Only the people listed below can read or write ANY data.
+// 1) Replace the example emails with the real emails of you and your staff (lowercase).
+// 2) Run:  firebase deploy --only firestore:rules
+// To add or remove a person later, edit this list and deploy again.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isStaff() {
+      return request.auth != null
+        && request.auth.token.email in [
+          'n4ustylehub@gmail.com',
+          'giridhar373@gmail.com'
+        ];
+    }
+
+    match /{collection}/{document=**} {
+      allow read, write: if collection != 'whatsappBillSends' && isStaff();
+    }
+  }
+}
