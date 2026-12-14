@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>N4U Style Hub</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1a2922">
+<link rel="icon" type="image/png" href="/n4u-logo.png">
+<link rel="apple-touch-icon" href="/n4u-app-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<style>
+:root{--bg:#f7f5f2;--card:#fff;--ink:#28232a;--mute:#625d68;--line:#e8e2e6;--pri:#654661;--pri2:#f4edf3;--ok:#137454;--bad:#b92838;--warn:#ac5b17;--side:#251d29}
+*{box-sizing:border-box}
+html{font-size:16px}
+.hidden{display:none!important}
+body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+#app{display:flex;min-height:100vh}
+button,input,select{font:inherit}
+aside{width:210px;background:var(--side);color:#cbd2ea;display:flex;flex-direction:column;padding:16px 12px;position:sticky;top:0;height:100vh;flex-shrink:0}
+.brand{color:#fff;font-weight:700;font-size:18px;padding:4px 8px 2px}
+.brand small{display:block;font-weight:400;font-size:12px;color:#8a93b8;margin-bottom:14px}
+aside button.nav{display:flex;align-items:center;gap:10px;background:none;border:0;color:inherit;padding:11px 12px;border-radius:10px;cursor:pointer;font-size:15px;text-align:left;margin-bottom:2px;width:100%}
+aside button.nav:hover{background:#232943}
+aside button.nav.active{background:var(--pri);color:#fff}
+aside .sp{flex:1}
+aside .tip{font-size:12px;color:#8a93b8;padding:8px}
+aside .who{font-size:12px;color:#8a93b8;padding:8px;word-break:break-all}
+.bigbill{background:var(--ok)!important;color:#fff!important;font-weight:600;margin-bottom:10px!important}
+main{flex:1;padding:22px 26px;max-width:1300px;min-width:0}
+h2.title{margin:0 0 4px;font-size:24px}
+.sub{color:var(--mute);margin:0 0 18px;font-size:14px}
+.card{background:var(--card);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 1px 3px #0000000f}
+.card h3{margin:0 0 12px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:16px}
+.stat{background:var(--card);border-radius:14px;padding:16px;box-shadow:0 1px 3px #0000000f;border-left:5px solid var(--pri)}
+.stat.g{border-color:var(--ok)}.stat.o{border-color:var(--warn)}.stat.r{border-color:var(--bad)}
+.stat small{color:var(--mute);font-size:13px}.stat b{display:block;font-size:26px;margin:4px 0 2px}
+.green{color:var(--ok)}.red{color:var(--bad)}.mute{color:var(--mute)}
+.btn{background:var(--pri);color:#fff;border:0;padding:10px 18px;border-radius:10px;cursor:pointer;font-weight:600;font-size:15px}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.ok{background:var(--ok)}.btn.gray{background:#e5e7eb;color:#374151}.btn.bad{background:var(--bad)}.btn.lg{padding:15px 22px;font-size:18px;width:100%}
+.btn.sm{padding:5px 10px;font-size:13px;border-radius:8px}
+.btn.ghost{background:var(--pri2);color:var(--pri)}
+input,select{padding:10px 12px;border:1.5px solid #d4d8e2;border-radius:10px;background:#fff;width:100%}
+input:focus,select:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px #4f46e533}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;color:#4b5563;font-weight:600}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.row>*{flex:1;min-width:130px}
+.row>.auto{flex:none;min-width:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{border:1.5px solid #d4d8e2;background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:14px}
+.chip.on{background:var(--pri);border-color:var(--pri);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.03em}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+tr.low td{background:#fff7ed}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600}
+.tag.r{background:#fee2e2;color:#b91c1c}.tag.g{background:#d1fae5;color:#047857}.tag.o{background:#ffedd5;color:#c2410c}
+.empty{text-align:center;color:var(--mute);padding:26px 10px}
+.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.billgrid{display:grid;grid-template-columns:1fr 390px;gap:18px;align-items:start}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;max-height:56vh;overflow:auto;padding:2px}
+.tile{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;text-align:left}
+.tile:hover{border-color:var(--pri);background:var(--pri2)}
+.tile b{display:block;font-size:14px;margin-bottom:4px}.tile span{color:var(--mute);font-size:12px}.tile .p{display:block;color:var(--pri);font-weight:700;font-size:16px;margin-top:6px}
+.tile.out{opacity:.4;pointer-events:none}
+.cartpanel{position:sticky;top:18px;background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 8px #00000014}
+.cl{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.cl .nm{flex:1;font-size:14px;line-height:1.2}.cl .nm small{color:var(--mute)}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:30px;height:30px;border-radius:8px;border:0;background:#eef0f6;cursor:pointer;font-size:18px;font-weight:700}
+.qty b{min-width:22px;text-align:center}
+.totalbox{background:var(--pri2);border-radius:12px;padding:14px;margin:12px 0;text-align:center}
+.totalbox b{font-size:34px;color:var(--pri)}
+.seg{display:flex;gap:6px}.seg button{flex:1;padding:9px;border:1.5px solid #d4d8e2;background:#fff;border-radius:10px;cursor:pointer}.seg button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.loycard{margin-top:14px;border-radius:18px;padding:20px 16px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;text-align:center;box-shadow:0 4px 14px #4f46e544}
+.loycard.idle{background:linear-gradient(135deg,#9ca3af,#6b7280);box-shadow:none}
+.loycard.ready{background:linear-gradient(135deg,#059669,#10b981);box-shadow:0 4px 14px #05966955}
+.loycard .lt{font-size:13px;letter-spacing:.15em;font-weight:700;opacity:.9}
+.loycard .ld{font-size:40px;letter-spacing:8px;margin:8px 0;line-height:1.1}
+.loycard .ls{font-size:19px;font-weight:600}
+.loycard .lm{font-size:14px;opacity:.9;margin-top:4px}
+.sw{position:relative}
+.drop{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#fff;border:1.5px solid var(--pri);border-radius:12px;box-shadow:0 8px 24px #0003;z-index:30;max-height:60vh;overflow:auto}
+.opt{display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer;border-bottom:1px solid var(--line)}
+.opt:last-child{border-bottom:0}
+.opt.on,.opt:hover{background:var(--pri2)}
+.opt .on1{flex:1}.opt .on1 b{display:block;font-size:16px}.opt .on1 small{color:var(--mute)}
+.opt .pp{font-weight:700;color:var(--pri);font-size:16px}
+.opt.out{opacity:.45;cursor:not-allowed}
+#bsearch{font-size:18px;padding:14px 16px}
+.overlay{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal{background:#fff;border-radius:16px;padding:22px;width:100%;max-width:480px;max-height:92vh;overflow:auto}
+.modal h3{margin:0 0 14px;font-size:19px}
+.modal form{display:grid;gap:12px}
+.actions{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}
+#toasts{position:fixed;top:16px;right:16px;z-index:99;display:grid;gap:8px}
+.toast{background:#111827;color:#fff;padding:12px 18px;border-radius:12px;box-shadow:0 4px 14px #0004;font-size:15px;animation:in .2s}
+.toast.ok{background:#047857}.toast.bad{background:#b91c1c}
+@keyframes in{from{opacity:0;transform:translateY(-8px)}to{opacity:1}}
+.banner{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:12px 16px;margin-bottom:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.banner span{flex:1}
+.steps{display:grid;gap:8px}.steps div{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;background:#f8f9fc}
+.steps .done{color:var(--mute);text-decoration:line-through}
+.bars{display:flex;align-items:end;gap:10px;height:130px;padding-top:10px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;font-size:11px;color:var(--mute)}
+.bars i{display:block;width:100%;background:var(--pri);border-radius:6px 6px 0 0;min-height:2px}
+.qa{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+/* login / boot screens */
+.fullscreen{position:fixed;inset:0;background:linear-gradient(135deg,#161a2b,#312e81);display:flex;align-items:center;justify-content:center;padding:16px;z-index:200}
+.lcard{background:#fff;border-radius:20px;padding:28px 24px;width:100%;max-width:380px;text-align:center}
+.lcard h1{margin:6px 0 2px;font-size:24px}
+.lcard p{color:var(--mute);margin:0 0 18px;font-size:14px}
+.lcard form{display:grid;gap:12px;text-align:left}
+.lcard a{color:var(--pri);font-size:14px;cursor:pointer;text-align:center;display:block}
+.lerr{color:var(--bad);font-size:14px;min-height:18px;text-align:center}
+#printArea{display:none}
+@media print{body>*{display:none!important}body>#printArea{display:block!important;width:300px;font-size:13px}}
+aside{width:224px;padding:22px 14px;color:#eee6ec}
+.brand{font-size:19px;margin-bottom:12px}.brand small,aside .tip,aside .who{color:#c0adbf}
+aside button.nav:hover{background:#3a2e40}
+aside button.nav{min-height:44px}
+main{padding:30px clamp(18px,3vw,44px)}
+h2.title{font-size:clamp(26px,3vw,34px);letter-spacing:-.025em}
+.card,.stat,.cartpanel{border:1px solid var(--line);box-shadow:0 2px 4px #251d2908}
+.stat{border-left-width:5px}.stat b,.totalbox b{font-variant-numeric:tabular-nums}
+.fullscreen{background:linear-gradient(145deg,#251d29,#543650)}
+.lcard{padding:34px 28px;box-shadow:0 18px 65px #1b10254a}
+.lerr:empty{display:none}
+.link-btn{border:0;background:none;color:var(--pri);cursor:pointer;text-decoration:underline;padding:5px}
+.loycard{padding:12px 14px;background:var(--pri2);color:var(--pri);box-shadow:none;text-align:left}
+.loycard.idle{background:#f8f6f7;color:var(--mute)}
+.loycard.ready{background:#e5f4eb;color:var(--ok);box-shadow:none}
+.loycard .lt{font-size:11px}.loycard .ld{font-size:20px;letter-spacing:3px;overflow-wrap:anywhere}.loycard .ls{font-size:15px}.loycard .lm{font-size:13px}
+.billgrid{grid-template-columns:minmax(0,1fr) minmax(320px,390px)}
+.cartpanel{scroll-margin-top:16px}
+.checkout-status{display:none}
+#stocktbl,#billtbl,#custtbl{overflow-x:auto}
+#stocktbl table,#billtbl table,#custtbl table{min-width:480px}
+.bill-filters{margin-bottom:12px}
+.bill-count{margin:0 0 10px;color:var(--mute);font-size:13px}
+.bill-more{margin-top:12px}
+button:focus-visible,a:focus-visible{outline:3px solid #b174ac;outline-offset:2px}
+@media(max-width:1050px){
+  .billgrid{grid-template-columns:minmax(0,1fr)}.cartpanel{position:static}
+  .checkout-status:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:20;background:var(--bg);padding:8px 0 10px}
+}
+@media(max-width:720px){
+  #app{flex-direction:column}aside{width:100%;height:auto;position:static;flex-direction:row;flex-wrap:wrap;padding:10px 14px;align-items:center;gap:4px}
+  .brand{margin:0 auto 0 0;padding-left:0}.brand small,aside .tip,aside .sp,aside .who{display:none}
+  #nav{order:1;width:100%;display:flex;overflow-x:auto;gap:3px}
+  aside button.nav{padding:8px 10px;font-size:14px;width:auto;flex:none;white-space:nowrap}.bigbill{margin:0!important}
+  main{padding:16px 14px}.card,.cartpanel{padding:14px}.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))}
+  .tiles{grid-template-columns:repeat(auto-fill,minmax(124px,1fr));max-height:50vh}
+  .qty button{width:36px;height:36px}.bars{gap:4px}.bars div{min-width:0;font-size:10px}
+}
+</style>
+<link rel="stylesheet" href="/shop-ui.css">
+</head>
+<body>
+
+<!-- boot / setup / login screens -->
+<div id="boot" class="fullscreen"><div class="lcard"><span class="shop-mark"><img src="/n4u-logo.png" alt=""></span><h1>N4U Style Hub</h1><p id="bootmsg">Loading…</p></div></div>
+
+<div id="setup" class="fullscreen hidden"><div class="lcard"><div style="font-size:42px">🔧</div><h1>One-time setup needed</h1>
+ <p>The online database is not connected yet. Open <b>SETUP.md</b> and follow the steps, then paste your Firebase settings into <b>public/index.html</b> where it says <code>PASTE_...</code>.</p></div></div>
+
+<div id="login" class="fullscreen hidden"><div class="lcard"><span class="shop-mark"><img src="/n4u-logo.png" alt=""></span><h1>N4U Style Hub</h1><p>Owner sign-in · Nandyal</p>
+ <form onsubmit="doLogin(event)">
+  <label class="f">Email<input id="lem" type="email" autocomplete="username" required></label>
+  <label class="f" for="lpw">Password</label>
+  <div class="password-field"><input id="lpw" type="password" autocomplete="current-password" required>
+   <button type="button" class="link-btn" onclick="toggleLoginPassword(this)" aria-controls="lpw">Show</button></div>
+  <button class="btn lg" id="lbtn">Sign in</button>
+  <div class="lerr" id="lerr" role="status"></div>
+  <button type="button" class="link-btn" onclick="doReset()">Forgot password?</button>
+ </form>
+ <button type="button" class="btn ghost hidden install-login" data-install-app onclick="installN4U()">Install app</button></div></div>
+
+<div id="app" class="hidden">
+<aside>
+  <div class="brand"><span class="shop-mark"><img src="/n4u-logo.png" alt=""></span><span>N4U Style Hub<small>Nandyal</small></span></div>
+  <button class="nav bigbill" id="new-bill" onclick="go('Billing')">🧾 New Bill</button>
+  <nav id="nav" aria-label="Shop pages"></nav>
+  <div class="sp"></div>
+  <div class="tip">Tip: press <b>F2</b> anywhere to start a new bill.</div>
+  <div class="who" id="who"></div>
+  <button class="nav" onclick="doLogout()">🔒 Logout</button>
+</aside>
+<main id="main"></main>
+</div>
+<div id="toasts" role="status" aria-live="polite"></div>
+<div id="printArea"></div>
+
+<!-- ================= APP (no Firebase code here) ================= -->
+<script src="/whatsapp-receipt.js"></script>
+<script>
+const IDLE_MINUTES=60;           // auto-logout after this many idle minutes
+const shopTimeZones=['Asia/Kolkata','Asia/Dubai','Asia/Kathmandu','Asia/Dhaka','Asia/Colombo','Asia/Singapore','Europe/London','America/New_York','Australia/Sydney'];
+const defSet={shop:'N4U Style Hub',place:'Nandyala',address:'Shop No. 15, Vaibhav Complex, beside Vishal Mart, Farooq Nagar, Nandyal',phone:'',gst:0,insta:'',wa:'',waGroup:null,loyOn:true,loyNeed:5,loyReward:200,loyMin:500,loyDays:0,lastBackup:'',tz:'Asia/Kolkata',offers:{},customFest:{}};
+let db={items:[],sales:[],expenses:[],purchases:[],customers:{},settings:{...defSet},counters:{nextBill:1}};
+let user=null,ready=false,loaded={},saving=false,idleT=null;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const tzName=()=>shopTimeZones.includes(db.settings.tz)?db.settings.tz:defSet.tz;
+const dstr=d=>{
+  const fields=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:tzName(),year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d).map(({type,value})=>[type,value]));
+  return fields.year+'-'+fields.month+'-'+fields.day;
+};
+const today=()=>dstr(new Date());
+const inr=n=>{
+  const amount=Math.round(n*100)/100;
+  return '₹'+amount.toLocaleString('en-IN',{minimumFractionDigits:Number.isInteger(amount)?0:2,maximumFractionDigits:2});
+};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const show=(id,on)=>$(id).classList.toggle('hidden',!on);
+let appInstallPrompt=null;
+function syncInstallButtons(){
+  document.querySelectorAll('[data-install-app]').forEach(button=>button.classList.toggle('hidden',!appInstallPrompt));
+}
+window.addEventListener('beforeinstallprompt',event=>{
+  event.preventDefault();
+  appInstallPrompt=event;
+  syncInstallButtons();
+});
+window.addEventListener('appinstalled',()=>{appInstallPrompt=null;syncInstallButtons();});
+async function installN4U(){
+  const prompt=appInstallPrompt;
+  if(!prompt)return;
+  appInstallPrompt=null;
+  syncInstallButtons();
+  try{await prompt.prompt();}
+  catch{toast('Open Chrome’s menu and choose Install or Add to Home screen.','bad');}
+}
+function fail(e){console.error(e);toast((e&&e.message)||'Something went wrong. Check your internet.','bad');}
+
+// ---------- boot / auth ----------
+function boot(){
+  const b=window.backend;
+  if(!b||!b.configured){show('boot',false);show('setup',true);return;}
+  b.onAuth(u=>{
+    user=u;
+    if(!u){stopSync();show('boot',false);show('app',false);show('login',true);return;}
+    show('login',false);$('bootmsg').textContent='Loading your shop data…';show('boot',true);
+    $('who').textContent='Signed in: '+u.email;
+    startSync();resetIdle();
+  });
+}
+function startSync(){
+  ready=false;loaded={};
+  window.backend.subscribe((key,val)=>onData(key,val),err=>{
+    console.error(err);
+    if(err&&err.code==='permission-denied'){
+      $('bootmsg').innerHTML='This account is <b>not allowed</b> to use the shop app.<br><br><button class="btn" onclick="doLogout()">Logout</button>';
+      show('app',false);show('boot',true);
+    }else toast('Connection problem: '+(err.message||err),'bad');
+  });
+}
+function stopSync(){try{window.backend.unsubscribe();}catch(e){}ready=false;db={items:[],sales:[],expenses:[],purchases:[],customers:{},settings:{...defSet},counters:{nextBill:1}};}
+const KEYS=['items','sales','expenses','purchases','customers','settings','counters'];
+function onData(key,val){
+  if(key==='settings')val=Object.assign({},defSet,val);
+  if(key==='sales')val=val.slice().sort((a,b)=>a.billNo-b.billNo);
+  if(key==='expenses')val=val.slice().sort((a,b)=>a.date<b.date?-1:1);
+  if(key==='items')val=val.slice().sort((a,b)=>(a.name+a.size).localeCompare(b.name+b.size));
+  db[key]=val;loaded[key]=1;
+  if(!ready){
+    if(KEYS.every(k=>loaded[k])){ready=true;show('boot',false);show('app',true);render();showLinkedPage();}
+    return;
+  }
+  onDataChange();
+}
+function onDataChange(){
+  // refresh the current page without wiping what the user is typing
+  if(document.querySelector('.overlay'))return;
+  switch(tab){
+    case 'Dashboard':case 'Expenses':render();break;
+    case 'Stock':drawStock();break;
+    case 'Bills':drawBills();break;
+    case 'Customers':drawCust();break;
+    case 'Reminders':drawFestivalRecipients();break;
+    case 'Billing':
+      if(!saving){drawCats();drawTiles();if(document.activeElement===$('bsearch'))drawDrop();$('loyinfo').innerHTML=loyBox();drawCart();}
+      break;
+  }
+}
+async function doLogin(e){
+  e.preventDefault();$('lerr').textContent='';$('lerr').style.color='';$('lbtn').disabled=true;
+  try{await window.backend.signIn($('lem').value.trim(),$('lpw').value);$('lpw').value='';}
+  catch(err){$('lerr').textContent=err.message;}
+  $('lbtn').disabled=false;
+}
+function toggleLoginPassword(button){
+  const field=$('lpw');
+  field.type=field.type==='password'?'text':'password';
+  button.textContent=field.type==='password'?'Show':'Hide';
+}
+async function doReset(){
+  $('lerr').style.color='';
+  const em=$('lem').value.trim();
+  if(!em){$('lerr').textContent='Type your email above first, then click “Forgot password?”';return;}
+  try{await window.backend.resetPassword(em);$('lerr').style.color='#047857';$('lerr').textContent='If this email is registered, a reset link has been sent.';}
+  catch(err){$('lerr').textContent=err.message;}
+}
+function doLogout(){window.backend.signOut().then(()=>location.reload());}
+function resetIdle(){
+  clearTimeout(idleT);
+  idleT=setTimeout(()=>{if(user){toast('Logged out because of no activity');setTimeout(doLogout,800);}},IDLE_MINUTES*60000);
+}
+['click','keydown','touchstart','mousemove'].forEach(ev=>document.addEventListener(ev,()=>{if(user)resetIdle();},{passive:true}));
+
+// ---------- helpers: toast / modal ----------
+function toast(msg,type=''){
+  const t=document.createElement('div');t.className='toast '+type;t.textContent=msg;$('toasts').appendChild(t);
+  setTimeout(()=>t.remove(),3400);
+}
+function openModal(html){
+  const o=document.createElement('div');o.className='overlay';o.innerHTML=`<div class="modal">${html}</div>`;
+  o.addEventListener('mousedown',e=>{if(e.target===o)o.remove();});
+  document.body.appendChild(o);return o;
+}
+function closeModals(){document.querySelectorAll('.overlay').forEach(o=>o.remove());}
+function formModal(title,fields,okLabel,onOk){
+  const f=(x)=>{
+    const v=x.value??'';
+    if(x.opts)return `<label class="f">${x.label}<select id="ff_${x.id}">${x.opts.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select></label>`;
+    return `<label class="f">${x.label}<input id="ff_${x.id}" type="${x.type||'text'}" value="${esc(v)}" placeholder="${esc(x.ph||'')}" ${x.list?`list="dl_${x.id}"`:''} ${x.min!==undefined?`min="${x.min}"`:''}>${x.list?`<datalist id="dl_${x.id}">${x.list.map(o=>`<option>${esc(o)}`).join('')}</datalist>`:''}${x.help?`<small style="font-weight:400;color:#6b7280">${x.help}</small>`:''}</label>`;
+  };
+  const o=openModal(`<h3>${title}</h3><form>${fields.map(f).join('')}<div class="actions"><button type="button" class="btn gray" data-x>Cancel</button><button class="btn ok">${okLabel}</button></div></form>`);
+  o.querySelector('[data-x]').onclick=()=>o.remove();
+  o.querySelector('form').onsubmit=e=>{
+    e.preventDefault();const vals={};
+    fields.forEach(x=>vals[x.id]=o.querySelector('#ff_'+x.id).value);
+    if(onOk(vals)!==false)o.remove();
+  };
+  const first=o.querySelector('input,select');first&&first.focus();
+}
+function confirmBox(msg,yesLabel,onYes,danger){
+  const o=openModal(`<h3>${msg}</h3><div class="actions"><button class="btn gray" data-n>No, go back</button><button class="btn ${danger?'bad':'ok'}" data-y>${yesLabel}</button></div>`);
+  o.querySelector('[data-n]').onclick=()=>o.remove();
+  o.querySelector('[data-y]').onclick=()=>{o.remove();onYes();};
+}
+
+// ---------- navigation ----------
+const tabs=[['Dashboard','🏠','Home'],['Stock','📦','Stock'],['Bills','📑','Bills'],['Expenses','💸','Expenses'],['Customers','👥','Customers'],['Settings','⚙️','Settings & Backup'],['Reminders','🔔','Festival Reminders']];
+let tab='Dashboard';
+function renderNav(){
+  if(tab==='Billing')$('new-bill').setAttribute('aria-current','page');
+  else $('new-bill').removeAttribute('aria-current');
+  $('nav').innerHTML=tabs.map(([k,i,l])=>`<button class="nav ${k===tab?'active':''}" ${k===tab?'aria-current="page"':''} onclick="go('${k}')">${i} ${l}</button>`).join('');
+}
+function go(t){
+  if(saving)return;
+  if(tab===t&&t==='Billing'){$('bsearch').focus();return;}
+  if(tab==='Billing')readBillCustomer();
+  tab=t;render();window.scrollTo(0,0);
+}
+const pages={};
+function render(){renderNav();pages[tab]();syncInstallButtons();}
+document.addEventListener('keydown',e=>{
+  if(!user||!ready)return;
+  if(e.key==='F2'){e.preventDefault();go('Billing');}
+  if(e.key==='Escape')closeModals();
+  if(e.key==='Enter'&&e.ctrlKey&&tab==='Billing'&&cart.length&&!document.querySelector('.overlay')){
+    e.preventDefault();finishBill();
+  }
+});
+
+// ---------- dashboard ----------
+function periodStats(from,to){
+  const inR=d=>d>=from&&(!to||d<=to);
+  const sales=db.sales.filter(s=>inR(s.date));
+  const revenue=sales.reduce((a,s)=>a+s.total,0);
+  const cogs=sales.reduce((a,s)=>a+s.lines.reduce((b,l)=>b+l.cost*l.qty,0),0);
+  const exp=db.expenses.filter(e=>inR(e.date)).reduce((a,e)=>a+e.amt,0);
+  const bought=db.purchases.filter(p=>inR(p.date)).reduce((a,p)=>a+p.cost*p.qty,0);
+  return {revenue,cogs,exp,bought,profit:revenue-cogs-exp,count:sales.length};
+}
+function daysSince(s){return s?Math.floor((Date.now()-new Date(s).getTime())/864e5):999;}
+pages.Dashboard=function(){
+  const t=today(),m=t.slice(0,7)+'-01';
+  const d=periodStats(t),mo=periodStats(m);
+  const stockValue=db.items.reduce((a,i)=>a+i.cost*i.qty,0);
+  const sold={};
+  db.sales.filter(s=>s.date>=m).forEach(s=>s.lines.forEach(l=>sold[l.itemId]=(sold[l.itemId]||0)+l.qty));
+  const best=Object.entries(sold).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([id,q])=>[db.items.find(i=>i.id===id),q]);
+  const restockL=db.items.filter(i=>i.qty<=i.low).sort((a,b)=>(sold[b.id]||0)-(sold[a.id]||0));
+  const need=restockL.reduce((a,i)=>a+Math.max(i.low*2-i.qty,1)*i.cost,0);
+  const days=[];for(let k=6;k>=0;k--){const ds=stampExpiryDate(t,-k);days.push([new Date(ds+'T12:00:00Z').toLocaleDateString('en-IN',{weekday:'short',timeZone:'UTC'}),db.sales.filter(s=>s.date===ds).reduce((a,s)=>a+s.total,0)]);}
+  const mx=Math.max(...days.map(x=>x[1]),1);
+  const st=db.settings;
+  const steps=[['Fill your shop details & links',!!(st.phone||st.wa||st.insta),'Settings'],['Add your stock items',db.items.length>0,'Stock'],['Make your first bill',db.sales.length>0,'Billing'],['Download a backup',!!st.lastBackup,'Settings']];
+  const setup=steps.some(s=>!s[1]);
+  const stale=db.sales.length>0&&daysSince(st.lastBackup)>=7;
+  $('main').innerHTML=`
+  <header class="shop-overview">
+    <div><p class="shop-date">${new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',timeZone:tzName()})}</p>
+    <h2 class="title">Shop overview</h2><p>${esc(st.address||st.place)}</p>
+    <div class="shop-links">
+      <a href="https://maps.google.com/maps?cid=14561918620645128137" target="_blank" rel="noopener noreferrer">Get directions</a>
+      <a href="https://www.instagram.com/n4ustylehub_nandyal/" target="_blank" rel="noopener noreferrer">@n4ustylehub_nandyal</a>
+    </div></div>
+    <button class="btn" onclick="go('Billing')">New Bill <span aria-hidden="true">↗</span></button>
+  </header>
+  ${allFest().some(f=>stampExpiryDate(f.d,-7)===t)?`<div class="banner"><span><b>Festival reminders are due today.</b></span><button class="btn sm" onclick="reminderFestival='';go('Reminders')">Open reminders</button></div>`:''}
+  ${festBanner()}
+  ${stale?`<div class="banner">⚠️ <span><b>Backup needed.</b> ${st.lastBackup?`Your last backup file was ${daysSince(st.lastBackup)} days ago.`:'You have never downloaded a backup file.'} Your data is safe in the cloud, but a spare copy is good.</span><button class="btn sm" onclick="doBackup()">Download backup now</button></div>`:''}
+  <div class="qa"><button class="btn ghost" onclick="go('Stock')">View stock</button><button class="btn ghost" onclick="addItemForm()">Add item</button><button class="btn ghost" onclick="expenseForm()">Add expense</button><button class="btn ghost hidden" data-install-app onclick="installN4U()">Install app</button></div>
+  <div class="grid shop-metrics">
+    <div class="stat"><small>Today's sales</small><b>${inr(d.revenue)}</b><small>${d.count} bill${d.count==1?'':'s'}</small></div>
+    <div class="stat g"><small>Today's profit</small><b class="${d.profit>=0?'green':'red'}">${inr(d.profit)}</b></div>
+    <div class="stat"><small>This month sales</small><b>${inr(mo.revenue)}</b><small>${mo.count} bills</small></div>
+    <div class="stat o"><small>This month spent</small><b>${inr(mo.exp+mo.bought)}</b><small>expenses ${inr(mo.exp)} + new stock ${inr(mo.bought)}</small></div>
+    <div class="stat g"><small>This month's profit</small><b class="${mo.profit>=0?'green':'red'}">${inr(mo.profit)}</b><small>Sales minus item cost and expenses</small></div>
+    <div class="stat"><small>Stock value (at cost)</small><b>${inr(stockValue)}</b><small>${db.items.length} items</small></div>
+  </div>
+  ${setup?`<div class="card"><h3>Set up your shop</h3><div class="steps">${steps.map(s=>`<div class="${s[1]?'done':''}"><span style="flex:1">${s[0]}</span>${s[1]?'':`<button class="btn sm" onclick="go('${s[2]}')">Open ${s[2]}</button>`}</div>`).join('')}</div></div>`:''}
+  <div class="card"><h3>Sales over the last 7 days</h3><div class="bars">${days.map(([n,v])=>`<div><span>${v?inr(v):''}</span><i style="height:${Math.round(v/mx*85)}%"></i><span style="margin-top:4px">${n}</span></div>`).join('')}</div></div>
+  <div class="card"><h3>🛒 What to buy next</h3>
+    <p style="margin-top:0">You can spend up to <b class="green">${inr(Math.max(mo.profit,0))}</b> (this month's profit). Refilling low items costs about <b>${inr(need)}</b>.</p>
+    ${restockL.length?`<div class="table-scroll"><table><tr><th>Item</th><th>In stock</th><th>Sold this month</th><th>Suggested buy</th><th></th></tr>${restockL.map(i=>`<tr><td>${esc(i.name)} ${esc(i.size)}</td><td><span class="tag r">${i.qty} left</span></td><td>${sold[i.id]||0}</td><td>${Math.max(i.low*2-i.qty,1)}</td><td><button class="btn sm ok" onclick="restock('${i.id}')">+ Add stock</button></td></tr>`).join('')}</table></div>`:'<div class="empty">Nothing is running low.</div>'}
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
+   <div class="card"><h3>🏆 Best sellers this month</h3>${best.length?`<table>${best.map(b=>`<tr><td>${esc(b[0]?.name||'(deleted)')} ${esc(b[0]?.size||'')}</td><td><b>${b[1]}</b> sold</td></tr>`).join('')}</table>`:'<div class="empty">No sales yet this month.</div>'}</div>
+   <div class="card"><h3>🧾 Recent bills</h3>${db.sales.length?`<table>${db.sales.slice(-6).reverse().map(s=>`<tr><td>#${s.billNo}</td><td>${esc(s.name||'Walk-in')}</td><td>${inr(s.total)}</td><td><button class="btn sm gray" onclick="reprint('${s.id}')">Open</button></td></tr>`).join('')}</table>`:'<div class="empty">No bills yet.</div>'}</div>
+  </div>`;
+};
+
+// ---------- billing ----------
+let cart=[],redeem=false,billSt=null,ui={q:'',cat:''};
+const emptyBillCustomer={phone:'',name:''};
+let billCustomer={...emptyBillCustomer};
+let autofilledName='';
+function readBillCustomer(){
+  billCustomer={phone:phoneVal(),name:$('bname').value};
+}
+function stampBalance(customer,date=today()){
+  const recorded=Array.isArray(customer?.stampExpiries)?customer.stampExpiries:[];
+  const expires=recorded.filter(day=>day>date).sort();
+  const permanent=Math.max(0,(customer?.stamps||0)-recorded.length);
+  return {count:permanent+expires.length,expires};
+}
+function stampExpiryDate(date,days){
+  const end=new Date(date+'T00:00:00Z');
+  end.setUTCDate(end.getUTCDate()+Number(days));
+  return Number.isNaN(end.getTime())?'':end.toISOString().split('T')[0];
+}
+function readableDate(date){return new Date(date+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});}
+function cleanPhone(el){let d=el.value.replace(/\D/g,'');if(d.length>10&&d.startsWith('91'))d=d.slice(2);if(d.length>10&&d.startsWith('0'))d=d.slice(1);el.value=d.slice(0,10);}
+function phoneVal(){return ($('bphone')?.value||'').trim();}
+function canRedeem(){const s=db.settings,p=phoneVal();return s.loyOn&&/^\d{10}$/.test(p)&&stampBalance(db.customers[p]).count>=s.loyNeed;}
+function loyaltyStamps(count,need){
+  const mark=`<img src="${shopLogoUrl}" alt="">`;
+  return `<span class="loyalty-stamps" role="img" aria-label="${esc(count)} of ${esc(need)} loyalty stamps">${
+    Array.from({length:need},(_,slot)=>slot<count?`<span class="loyalty-stamp earned">${mark}</span>`:'<span class="loyalty-stamp"></span>').join('')
+  }</span>`;
+}
+function loyBox(){
+  const s=db.settings,p=phoneVal();
+  if(!s.loyOn)return '';
+  if(!/^\d{10}$/.test(p))return `<div class="loycard idle"><div class="lt">LOYALTY CARD</div><div class="ld">${loyaltyStamps(0,s.loyNeed)}</div><div class="ls">Enter the customer’s 10-digit mobile number</div><div class="lm">Stamps are added when you save a paid bill.</div></div>`;
+  const {count:n,expires}=stampBalance(db.customers[p]);
+  const ready=n>=s.loyNeed;
+  return `<div class="loycard ${ready?'ready':''}"><div class="lt">LOYALTY CARD</div><div class="ld">${loyaltyStamps(n,s.loyNeed)}</div>
+   <div class="ls">${ready?`🎉 ${inr(s.loyReward)} reward ready!`:`${n} of ${s.loyNeed} stamps`}</div>
+   <div class="lm">${ready?'Tick “Use loyalty reward” in the cart':`${s.loyNeed-n} more paid purchase${s.loyNeed-n===1?'':'s'}${s.loyMin>0?` of ${inr(s.loyMin)} or more`:''} for ${inr(s.loyReward)} off`}</div>
+   ${expires.length?`<div class="lm">Next stamp expires ${readableDate(expires[0])}</div>`:''}</div>`;
+}
+pages.Billing=function(){
+  billSt??={disc:0,gst:db.settings.gst,pay:'Cash'};
+  $('main').innerHTML=`
+  <h2 class="title">New Bill</h2><p class="sub">Add items and choose how the customer paid. Customer details are optional.</p>
+  <div id="checkout-status" class="checkout-status" hidden><strong id="checkout-summary"></strong><button class="btn" onclick="document.getElementById('cartpanel').scrollIntoView();document.getElementById('cartpanel').focus({preventScroll:true})">Review cart</button></div>
+  <div class="billgrid"><div>
+   <div class="card checkout-items"><h3>Find products</h3>
+    <div class="sw"><input id="bsearch" type="search" aria-label="Search items" placeholder="Search products, sizes or categories" oninput="onSearch()" onkeydown="searchKey(event)" onfocus="onSearch()" onblur="setTimeout(hideDrop,150)" autocomplete="off"><div class="drop hidden" id="sdrop"></div></div>
+    <div class="chips" id="cats"></div>
+    <div class="tiles" id="tiles"></div>
+   </div>
+   <div class="card"><h3>Customer details</h3>
+    <div class="row">
+     <label class="f">Mobile number<input id="bphone" type="tel" inputmode="numeric" value="${esc(billCustomer.phone)}" placeholder="10-digit number" oninput="cleanPhone(this);onPhone()"></label>
+     <label class="f">Name<input id="bname" value="${esc(billCustomer.name)}" placeholder="Customer name"></label>
+    </div>
+    <p class="mute" style="font-size:13px">Add a mobile number to share the bill on WhatsApp after saving.</p>
+    <div id="loyinfo"></div>
+   </div>
+  </div>
+  <section class="cartpanel" id="cartpanel" aria-label="Cart" tabindex="-1"></section></div>`;
+  ui.q='';drawCats();drawTiles();drawCart();$('loyinfo').innerHTML=loyBox();
+  if(matchMedia('(min-width: 721px)').matches)$('bsearch').focus({preventScroll:true});
+};
+function onPhone(){
+  const p=phoneVal();
+  const customer=db.customers[p];
+  const name=$('bname');
+  if(customer)name.value=customer.name||'';
+  else if(name.value===autofilledName)name.value='';
+  autofilledName=customer?.name||'';
+  redeem=false;$('loyinfo').innerHTML=loyBox();drawCart();
+}
+function drawCats(){
+  const cats=[...new Set(db.items.map(i=>i.cat).filter(Boolean))];
+  $('cats').innerHTML=cats.length?['',...cats].map(c=>`<button class="chip ${ui.cat===c?'on':''}" aria-pressed="${ui.cat===c}" data-category="${esc(c)}" onclick="ui.cat=this.dataset.category;drawCats();drawTiles();drawDrop()">${esc(c||'All')}</button>`).join(''):'';
+}
+function filteredItems(){
+  const q=ui.q.toLowerCase().trim();
+  const words=q.split(/\s+/);
+  return db.items.filter(i=>{
+    const haystack=[i.name,i.size,i.cat].join(' ').toLowerCase();
+    return (!ui.cat||i.cat===ui.cat)&&words.every(word=>haystack.includes(word));
+  });
+}
+function drawTiles(){
+  const t=$('tiles');if(!t)return;
+  const list=filteredItems().slice(0,80);
+  t.innerHTML=list.length?list.map(i=>`<button class="tile ${i.qty<=0?'out':''}" ${i.qty<=0?'disabled':''} onclick="addCart('${i.id}')"><b>${esc(i.name)}</b><span>${i.size?esc('Size '+i.size)+' · ':''}${i.qty>0?i.qty+' in stock':'Out of stock'}</span><span class="tile-footer"><span class="p">${inr(i.price)}</span>${i.qty>0?'<span class="tile-add" aria-hidden="true">+</span>':''}</span></button>`).join(''):
+  `<div class="empty" style="grid-column:1/-1"><b>${db.items.length?'No item matches':'No items yet'}</b>${db.items.length?'Try another word.':'<button class="btn" onclick="addItemForm()">➕ Add your first item</button>'}</div>`;
+}
+let sel=0;
+function matches(){
+  const q=($('bsearch')?.value||'').toLowerCase().trim();if(!q)return [];
+  const firstWord=q.split(/\s+/)[0];
+  const rank=i=>{const n=i.name.toLowerCase();return n.startsWith(q)?0:n.split(/\s+/).some(w=>w.startsWith(firstWord))?1:2;};
+  return filteredItems()
+    .sort((a,b)=>rank(a)-rank(b)||(b.qty>0)-(a.qty>0)||a.name.localeCompare(b.name)).slice(0,8);
+}
+function onSearch(){const el=$('bsearch');if(!el)return;ui.q=el.value;sel=0;drawTiles();drawDrop();}
+function drawDrop(){
+  const d=$('sdrop');if(!d)return;
+  const q=$('bsearch').value.trim(),m=matches();
+  if(!q){d.classList.add('hidden');return;}
+  d.classList.remove('hidden');
+  d.innerHTML=m.length?m.map((i,k)=>`<div class="opt ${k===sel?'on':''} ${i.qty<=0?'out':''}" onmousedown="event.preventDefault();pick('${i.id}')"><div class="on1"><b>${esc(i.name)}</b><small>${esc(i.size?'Size '+i.size+' · ':'')}${i.qty>0?i.qty+' in stock':'Out of stock'}${i.cat?' · '+esc(i.cat):''}</small></div><span class="pp">${inr(i.price)}</span></div>`).join('')
+   :`<div class="opt out"><div class="on1"><b>No item found</b><small>Check the spelling, or add it in Stock</small></div></div>`;
+}
+function hideDrop(){$('sdrop')?.classList.add('hidden');}
+function searchKey(e){
+  const m=matches();
+  if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(sel+1,m.length-1);drawDrop();}
+  else if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(sel-1,0);drawDrop();}
+  else if(e.key==='Enter'&&!e.ctrlKey){e.preventDefault();if(m[sel])pick(m[sel].id);}
+  else if(e.key==='Escape'){$('bsearch').value='';onSearch();}
+}
+function pick(id){
+  const it=db.items.find(i=>i.id===id);
+  if(!it||it.qty<=0){toast('Out of stock','bad');return;}
+  addCart(id);const el=$('bsearch');el.value='';ui.q='';drawTiles();drawDrop();el.focus();
+}
+function addCart(id){
+  const it=db.items.find(i=>i.id===id);if(!it||it.qty<=0)return;
+  const ex=cart.find(c=>c.itemId===id);
+  if(ex){if(ex.qty<it.qty)ex.qty++;else toast('Only '+it.qty+' in stock','bad');}
+  else cart.push({itemId:id,name:it.name+(it.size?' ('+it.size+')':''),qty:1,price:it.price,cost:it.cost});
+  drawCart();
+}
+function qtyChg(i,d){
+  const it=db.items.find(x=>x.id===cart[i].itemId);const n=cart[i].qty+d;
+  if(n<1){cart.splice(i,1);}else if(it&&n>it.qty){toast('Only '+it.qty+' in stock','bad');return;}else cart[i].qty=n;
+  drawCart();
+}
+const nonnegative=v=>Number.isFinite(+v)?Math.max(0,+v):0;
+const money=v=>Math.round((v+Number.EPSILON)*100)/100;
+function priceChg(i,v){
+  cart[i].price=money(nonnegative(v));
+  $('line-total-'+i).textContent=inr(cart[i].qty*cart[i].price);
+  drawTotals();
+}
+function calc(){
+  const sub=money(cart.reduce((a,c)=>a+c.qty*c.price,0));
+  const manualDiscount=Math.min(money(nonnegative(billSt.disc)),sub);
+  const reward=money(nonnegative(db.settings.loyReward));
+  const rewardFits=canRedeem()&&reward>0&&money(sub-manualDiscount)>=reward;
+  const useReward=redeem&&rewardFits;
+  const disc=money(manualDiscount+(useReward?reward:0));
+  const gstPct=Math.min(100,nonnegative(billSt.gst)),total=money(sub-disc);
+  const gst=gstPct?money(total-total/(1+gstPct/100)):0;
+  return {sub,disc,gstPct,gst,total,rewardFits,useReward};
+}
+function drawTotals(){
+  const t=calc();
+  const count=cart.reduce((sum,line)=>sum+line.qty,0);
+  $('checkout-status').hidden=!count;
+  $('checkout-summary').textContent=`${count} item${count===1?'':'s'} · ${inr(t.total)}`;
+  if(!count)return;
+  $('bill-totals').innerHTML=`
+    <small class="mute">${t.disc?`Subtotal ${inr(t.sub)} − discount ${inr(t.disc)}`:'Total to pay'}</small><br>
+    <b>${inr(t.total)}</b>${t.gstPct?`<br><small class="mute">Includes GST ${inr(t.gst)}</small>`:''}`;
+  const reward=$('bill-reward');
+  if(!t.rewardFits)redeem=false;
+  if(reward){
+    reward.disabled=!t.rewardFits;
+    reward.checked=t.useReward;
+    $('bill-reward-note').hidden=t.rewardFits;
+  }
+}
+function drawCart(){
+  const el=$('cartpanel');if(!el)return;
+  const count=cart.reduce((sum,line)=>sum+line.qty,0);
+  el.innerHTML=`<h3 style="margin:0 0 6px">Cart${count?` (${count} item${count===1?'':'s'})`:''}</h3>
+  ${cart.length?cart.map((c,i)=>`<div class="cl"><div class="nm">${esc(c.name)}<br><small>₹<input type="number" value="${c.price}" min="0" step="0.01" style="width:80px;padding:3px 6px;border-radius:6px" oninput="priceChg(${i},this.value)" onchange="this.value=cart[${i}].price" aria-label="Unit price for ${esc(c.name)}"> each</small></div>
+    <div class="qty"><button aria-label="Decrease quantity for ${esc(c.name)}" onclick="qtyChg(${i},-1)">−</button><b>${c.qty}</b><button aria-label="Increase quantity for ${esc(c.name)}" onclick="qtyChg(${i},1)">+</button></div>
+    <b id="line-total-${i}" style="min-width:62px;text-align:right">${inr(c.qty*c.price)}</b></div>`).join('')
+  :`<div class="empty"><b>Cart is empty</b>Type an item name or tap an item.</div>`}
+  ${cart.length?`
+  <div class="row" style="margin-top:12px">
+   <label class="f">Extra discount ₹<input type="number" min="0" step="0.01" value="${billSt.disc||''}" placeholder="0" oninput="billSt.disc=money(nonnegative(this.value));drawTotals()" onchange="this.value=billSt.disc||''"></label>
+   <label class="f">GST % (included)<input type="number" min="0" max="100" step="0.01" value="${billSt.gst||''}" placeholder="0" oninput="if(+this.value>100)this.value=100;billSt.gst=Math.min(100,nonnegative(this.value));drawTotals()" onchange="this.value=billSt.gst||''"></label>
+  </div>
+  <div class="chips" style="margin:8px 0 0">${[50,100,200].map(v=>`<button class="chip" onclick="billSt.disc=${v};drawCart()">−₹${v}</button>`).join('')}<button class="chip" onclick="billSt.disc=0;drawCart()">No discount</button></div>
+  ${canRedeem()?`<label style="display:flex;gap:8px;align-items:center;margin:10px 0 0;color:var(--ok);font-weight:600"><input id="bill-reward" type="checkbox" style="width:auto" onchange="redeem=this.checked;drawTotals()"> Use loyalty reward (−${inr(db.settings.loyReward)})</label><small id="bill-reward-note" class="mute" hidden>The subtotal after extra discount must cover the full reward.</small>`:''}
+  <div class="seg" role="group" aria-label="Payment method" style="margin-top:12px">${['Cash','UPI','Card'].map(p=>`<button class="${billSt.pay===p?'on':''}" aria-pressed="${billSt.pay===p}" onclick="billSt.pay='${p}';drawCart()">${p}</button>`).join('')}</div>
+  <div class="totalbox" id="bill-totals"></div>
+  <button class="btn ok lg" id="savebtn" onclick="finishBill()">✔ Save Bill</button>
+  <button class="btn gray" style="width:100%;margin-top:8px" onclick="confirmBox('Clear the whole cart?','Yes, clear',()=>{cart=[];drawCart()})">Clear cart</button>
+  <p class="mute" style="font-size:12px;text-align:center;margin:8px 0 0">Shortcut: Ctrl + Enter to save</p>`:''}`;
+  drawTotals();
+}
+async function finishBill(){
+  if(!cart.length||saving)return;
+  readBillCustomer();
+  const {phone}=billCustomer;
+  if(phone&&!/^\d{10}$/.test(phone)){
+    toast('Mobile number must be exactly 10 digits (or leave it empty)','bad');
+    $('bphone').focus();return;
+  }
+  const name=billCustomer.name.trim();
+  const t=calc(),st=db.settings;
+  if(t.total<=0){toast('The total is ₹0. Increase the item price or lower the discount.','bad');return;}
+  const sale={id:uid(),date:today(),time:new Date().toLocaleTimeString('en-IN',{timeZone:tzName()}),name,phone,lines:cart.map(c=>({...c})),
+    discount:t.disc,gstPct:t.gstPct,gst:t.gst,total:t.total,pay:billSt.pay,by:user.email};
+  saving=true;$('main').inert=true;
+  const btn=$('savebtn');btn.disabled=true;btn.textContent='Saving…';
+  let saved;
+  try{
+    saved=await window.backend.saveBill(sale,{redeem:t.useReward,loy:{on:st.loyOn,need:st.loyNeed,reward:money(nonnegative(st.loyReward)),min:st.loyMin,days:st.loyDays}});
+  }catch(e){fail(e);}
+  finally{saving=false;$('main').inert=false;}
+  if(!saved){drawCart();$('savebtn')?.focus();return;}
+  cart=[];redeem=false;billSt=null;billCustomer={...emptyBillCustomer};autofilledName='';ui.cat='';
+  pages.Billing();showBill(saved,true);
+}
+function receiptMessage(s,groupInvite){
+  const st=db.settings;
+  const message=[`*${whatsAppBusiness.name}*`,st.address||st.place,`WhatsApp: ${whatsAppBusiness.phone}`,`Bill #${s.billNo} · ${s.date}`];
+  if(s.name)message.push(`Customer: ${s.name}`);
+  message.push('');
+  for(const line of s.lines)message.push(`${line.name} · ${line.qty} × ${inr(line.price)} = ${inr(line.qty*line.price)}`);
+  if(s.discount)message.push(`Discount: −${inr(s.discount)}`);
+  if(s.gst)message.push(`GST (${s.gstPct}%) included: ${inr(s.gst)}`);
+  message.push(`*Total: ${inr(s.total)}* (${s.pay})`,'','Thank you for shopping with us.');
+  if(st.loyOn&&s.stamps!==undefined)message.push(`Loyalty stamps: ${s.stamps}/${st.loyNeed}`);
+  if(st.loyOn&&s.nextStampExpiry)message.push(`Next stamp expires ${readableDate(s.nextStampExpiry)}`);
+  if(groupInvite)message.push('',`Join our WhatsApp group: ${groupInvite}`);
+  return message.join('\n');
+}
+function showBill(s,fresh){
+  const st=db.settings;
+  const inviteLink=st.waGroup??st.wa?.trim()??'';
+  $('printArea').innerHTML=`<div style="font-family:monospace">
+   <div style="text-align:center"><span class="shop-mark"><img src="${shopLogoUrl}" alt=""></span></div>
+   <h3 style="text-align:center;margin:0">${esc(st.shop)}</h3><div style="text-align:center">${esc(st.address||st.place)}<br>${esc(st.phone||whatsAppBusiness.phone)}</div><hr>
+   Bill #${s.billNo} &nbsp; ${s.date}<br>${esc(s.name)} ${esc(s.phone)}<hr>
+   ${s.lines.map(l=>`${esc(l.name)}<br>&nbsp;&nbsp;${l.qty} × ${inr(l.price)} = ${inr(l.qty*l.price)}`).join('<br>')}<hr>
+   ${s.discount?`Discount: -${s.discount}<br>`:''}${s.gst?`GST ${s.gstPct}% incl: ${s.gst.toFixed(2)}<br>`:''}
+   <b>TOTAL: ${inr(s.total)}</b> (${s.pay})<hr>
+   ${st.loyOn&&s.phone&&s.stamps!==undefined?`<div class="receipt-loyalty">Loyalty ${s.stamps}/${st.loyNeed}<br>${loyaltyStamps(s.stamps,st.loyNeed)}${s.nextStampExpiry?`<br>Next stamp expires ${readableDate(s.nextStampExpiry)}`:''}</div><hr>`:''}
+   <div style="text-align:center">Thank you! Visit again.${st.insta?'<br>Insta: '+esc(st.insta):''}</div></div>`;
+  const validPhone=/^\d{10}$/.test(s.phone??'');
+  const onAndroid=isAndroidPhone();
+  const canShareStamp=validPhone&&st.loyOn&&st.loyNeed>0&&s.stamps>0&&typeof navigator.share==='function'&&typeof navigator.canShare==='function';
+  const shareLabel='Share to WhatsApp';
+  const wa=validPhone?`
+   <a class="btn ok" data-whatsapp-bill style="text-align:center;text-decoration:none">${shareLabel}</a>
+   ${onAndroid?'':'<button class="btn" data-open-chat>Open this customer\'s chat on this computer</button><button class="btn ghost" data-copy-receipt>Copy link for shop phone</button><input data-receipt-link aria-label="Link for shop phone" class="hidden" readonly>'}
+   <small class="mute" style="text-align:center">From ${whatsAppBusiness.name} (${whatsAppBusiness.phone}) to +91 ${esc(s.phone)}.</small>
+   <small class="mute" data-whatsapp-help style="text-align:center">${canShareStamp?`Preparing the loyalty stamp…`:onAndroid?'Review the filled-in receipt and tap Send in WhatsApp Business.':'On a computer, copy the link and open it in Chrome on your shop’s Android phone.'}</small>`:`<p class="mute" style="margin:0">A valid 10-digit mobile number is needed to send this bill on WhatsApp.</p>`;
+  const modal=openModal(`<div class="receipt-heading"><span class="shop-mark"><img src="${shopLogoUrl}" alt="N4U Style Hub"></span><h3>${fresh?'Bill saved!':'Bill'} #${s.billNo}</h3>
+   <div class="receipt-total">${inr(s.total)} <small>${esc(s.pay)}</small></div>
+   ${s.stamps!==undefined&&st.loyOn?`<div class="receipt-loyalty">${loyaltyStamps(s.stamps,st.loyNeed)}<small>Loyalty · ${s.stamps}/${st.loyNeed}${s.stamps>=st.loyNeed?' · Reward ready':''}</small>${s.nextStampExpiry?`<small>Next stamp expires ${readableDate(s.nextStampExpiry)}</small>`:''}</div>`:''}</div>
+   <ul class="receipt-items" aria-label="Bill items">${s.lines.map(l=>`<li><span>${l.qty} × ${esc(l.name)}</span><strong>${inr(l.qty*l.price)}</strong></li>`).join('')}</ul>
+   <div style="display:grid;gap:10px">${wa}<button class="btn" onclick="window.print()">🖨️ Print bill</button><button class="btn gray" onclick="closeModals()">${fresh?'Done — next customer':'Close'}</button></div>`);
+  if(validPhone){
+    const open=modal.querySelector('[data-whatsapp-bill]');
+    const message=receiptMessage(s,whatsAppGroupLink.test(inviteLink)?inviteLink:'');
+    open.href=whatsAppBusinessIntent(s.phone,message);
+    const chatBtn=modal.querySelector('[data-open-chat]');if(chatBtn)chatBtn.onclick=()=>openChatHere(s.phone,message);
+    if(canShareStamp){
+      const help=modal.querySelector('[data-whatsapp-help]');
+      const useText=note=>{open.onclick=null;help.textContent=note;};
+      const unavailable=()=>useText('Image sharing is unavailable here. Share to WhatsApp opens the bill and invite as text.');
+      open.onclick=event=>{event.preventDefault();};
+      loyaltyStampFile({billNo:s.billNo,total:inr(s.total),stamps:s.stamps,need:st.loyNeed}).then(file=>{
+        const data={files:[file],text:message};
+        if(!navigator.canShare(data)){unavailable();return;}
+        help.textContent='Choose WhatsApp Business, select +91 '+s.phone+', and check the bill and group link before sending.';
+        open.onclick=async event=>{
+          event.preventDefault();
+          try{await navigator.share(data);}
+          catch(error){if(error.name!=='AbortError')useText('The stamp image couldn’t be shared. Tap Share to WhatsApp again to share the bill and invite as text.');}
+        };
+      }).catch(unavailable);
+    }
+    const copy=modal.querySelector('[data-copy-receipt]');
+    if(copy){
+      copy.onclick=async()=>{
+        const params=new URLSearchParams({bill:s.id});
+        const url=location.origin+'/#'+params;
+        try{
+          await navigator.clipboard.writeText(url);
+          toast('Bill link copied','ok');
+        }catch{
+          const field=modal.querySelector('[data-receipt-link]');
+          field.value=url;field.classList.remove('hidden');field.select();
+        }
+      };
+    }
+  }
+}
+function reprint(id){const s=db.sales.find(x=>x.id===id);if(s)showBill(s,false);}
+
+// ---------- stock ----------
+let sUi={q:'',cat:'',low:false};
+pages.Stock=function(){
+  const cats=[...new Set(db.items.map(i=>i.cat).filter(Boolean))];
+  $('main').innerHTML=`
+  <h2 class="title">📦 Stock</h2><p class="sub">Everything you have in the shop. Orange rows are running low.</p>
+  <div class="qa"><button class="btn" onclick="addItemForm()">➕ Add new item</button></div>
+  <div class="card">
+   <div class="row"><input id="fq" placeholder="🔍 Search stock..." value="${esc(sUi.q)}" oninput="sUi.q=this.value;drawStock()">
+   <label class="auto" style="display:flex;gap:6px;align-items:center;font-size:14px"><input type="checkbox" style="width:auto" ${sUi.low?'checked':''} onchange="sUi.low=this.checked;drawStock()"> Only low stock</label></div>
+   ${cats.length?`<div class="chips"><button class="chip ${!sUi.cat?'on':''}" onclick="sUi.cat='';pages.Stock()">All</button>${cats.map(c=>`<button class="chip ${sUi.cat===c?'on':''}" onclick="sUi.cat='${esc(c).replace(/'/g,'')}';pages.Stock()">${esc(c)}</button>`).join('')}</div>`:''}
+   <div id="stocktbl"></div></div>`;
+  drawStock();
+};
+function drawStock(){
+  const el=$('stocktbl');if(!el)return;
+  const q=sUi.q.toLowerCase();
+  const list=db.items.filter(i=>(!sUi.cat||i.cat===sUi.cat)&&(!sUi.low||i.qty<=i.low)&&(i.name+i.cat+i.size).toLowerCase().includes(q));
+  el.innerHTML=list.length?`<table><tr><th>Item</th><th>Size</th><th>Cost</th><th>Price</th><th>Profit/pc</th><th>In stock</th><th></th></tr>
+  ${list.map(i=>`<tr class="${i.qty<=i.low?'low':''}"><td><b>${esc(i.name)}</b><br><small class="mute">${esc(i.cat)}</small></td><td>${esc(i.size)}</td><td>${inr(i.cost)}</td><td>${inr(i.price)}</td><td class="green">${inr(i.price-i.cost)}</td>
+   <td><span class="tag ${i.qty<=0?'r':i.qty<=i.low?'o':'g'}">${i.qty<=0?'Out':i.qty}</span></td>
+   <td style="white-space:nowrap"><button class="btn sm ok" onclick="restock('${i.id}')">+ Stock</button> <button class="btn sm ghost" onclick="addItemForm('${i.id}')" title="Same item, another size">⎘ Size</button> <button class="btn sm gray" onclick="editItem('${i.id}')">Edit</button> <button class="btn sm bad" onclick="delItem('${i.id}')">🗑</button></td></tr>`).join('')}</table>`
+  :`<div class="empty"><b>${db.items.length?'No items match':'No stock added yet'}</b>${db.items.length?'Clear the search or filters.':'Click “Add new item” to start.'}</div>`;
+}
+function addItemForm(copyId){
+  const c=copyId?db.items.find(i=>i.id===copyId):null;
+  formModal(c?'Add another size of '+esc(c.name):'➕ Add new item',[
+    {id:'name',label:'Item name',value:c?.name||'',ph:'e.g. Slim fit shirt'},
+    {id:'cat',label:'Category',value:c?.cat||'',ph:'Shirt, Jeans, T-shirt...',list:[...new Set(db.items.map(i=>i.cat).filter(Boolean))]},
+    {id:'size',label:'Size',value:'',ph:'M, L, 32...'},
+    {id:'cost',label:'Buying price ₹ (what you paid)',type:'number',value:c?.cost||'',min:0},
+    {id:'price',label:'Selling price ₹',type:'number',value:c?.price||'',min:0},
+    {id:'qty',label:'How many do you have?',type:'number',value:'',min:0},
+    {id:'low',label:'Warn me when stock reaches',type:'number',value:c?.low??2,min:0,help:'You will see it in "What to buy next"'}
+  ],'Save item',v=>{
+    const it={id:uid(),name:v.name.trim(),cat:v.cat.trim(),size:v.size.trim(),cost:+v.cost||0,price:+v.price,qty:+v.qty||0,low:+v.low||0};
+    if(!it.name||!(it.price>0)){toast('Please enter the item name and selling price','bad');return false;}
+    const pur=(it.qty>0&&it.cost>0)?{id:uid(),date:today(),itemId:it.id,name:it.name,qty:it.qty,cost:it.cost}:null;
+    window.backend.addItem(it,pur).catch(fail);toast('Item added ✔','ok');
+  });
+}
+function restock(id){
+  const it=db.items.find(i=>i.id===id);if(!it)return;
+  formModal(`+ Add stock: ${esc(it.name)} ${esc(it.size)}`,[
+    {id:'q',label:'How many new pieces did you buy?',type:'number',min:1},
+    {id:'c',label:'Buying price per piece ₹',type:'number',value:it.cost,min:0}
+  ],'Add to stock',v=>{
+    const q=+v.q,c=+v.c;if(!(q>0)){toast('Enter how many pieces','bad');return false;}
+    window.backend.restock(id,q,c,{id:uid(),date:today(),itemId:id,name:it.name,qty:q,cost:c}).catch(fail);
+    toast(q+' pieces added','ok');
+  });
+}
+function editItem(id){
+  const it=db.items.find(i=>i.id===id);if(!it)return;
+  formModal('Edit item',[
+    {id:'name',label:'Item name',value:it.name},{id:'cat',label:'Category',value:it.cat},{id:'size',label:'Size',value:it.size},
+    {id:'cost',label:'Buying price ₹',type:'number',value:it.cost,min:0},{id:'price',label:'Selling price ₹',type:'number',value:it.price,min:0},
+    {id:'qty',label:'Quantity in stock (fix it if your count is different)',type:'number',value:it.qty,min:0},{id:'low',label:'Warn me when stock reaches',type:'number',value:it.low,min:0}
+  ],'Save changes',v=>{
+    if(!v.name.trim()||!(+v.price>0)){toast('Name and price are needed','bad');return false;}
+    window.backend.updateItem(id,{name:v.name.trim(),cat:v.cat.trim(),size:v.size.trim(),cost:+v.cost||0,price:+v.price,qty:+v.qty||0,low:+v.low||0}).catch(fail);
+    toast('Saved ✔','ok');
+  });
+}
+function delItem(id){const it=db.items.find(i=>i.id===id);if(!it)return;confirmBox(`Delete "${esc(it.name)} ${esc(it.size)}" from stock?`,'Yes, delete',()=>{window.backend.deleteItem(id).catch(fail);toast('Item deleted');},true);}
+
+// ---------- bills ----------
+const BILLS_PAGE_SIZE=30;
+let bUi={q:'',from:'',to:'',pay:'',limit:BILLS_PAGE_SIZE};
+function filterBills(key,value){
+  bUi[key]=value;bUi.limit=BILLS_PAGE_SIZE;drawBills();
+}
+pages.Bills=function(){
+  $('main').innerHTML=`<h2 class="title">Bills</h2><p class="sub">Find a bill to print or send on WhatsApp.</p>
+  <div class="card">
+    <div class="row bill-filters">
+      <label class="f">Search bills<input type="search" placeholder="Bill no., name or mobile" value="${esc(bUi.q)}" oninput="filterBills('q',this.value)"></label>
+      <label class="f">From<input type="date" value="${esc(bUi.from)}" onchange="filterBills('from',this.value)"></label>
+      <label class="f">To<input type="date" value="${esc(bUi.to)}" onchange="filterBills('to',this.value)"></label>
+      <label class="f">Payment<select aria-label="Payment" onchange="filterBills('pay',this.value)">
+        <option value="">All payments</option>${['Cash','UPI','Card'].map(p=>`<option ${p===bUi.pay?'selected':''}>${p}</option>`).join('')}
+      </select></label>
+    </div>
+    <p class="bill-count" id="bill-count" role="status"></p>
+    <div id="billtbl"></div>
+    <button class="btn ghost bill-more" id="bill-more" onclick="bUi.limit+=BILLS_PAGE_SIZE;drawBills()">Show more bills</button>
+  </div>`;
+  drawBills();
+};
+function drawBills(){
+  const el=$('billtbl');if(!el)return;
+  const q=bUi.q.trim().toLowerCase().replace(/^#\s*/,'');
+  const invalidDates=bUi.from&&bUi.to&&bUi.from>bUi.to;
+  const matching=invalidDates?[]:db.sales.filter(s=>
+    [s.billNo,s.name,s.phone,s.date].some(value=>String(value??'').toLowerCase().includes(q))&&
+    (!bUi.from||s.date>=bUi.from)&&(!bUi.to||s.date<=bUi.to)&&(!bUi.pay||s.pay===bUi.pay)
+  ).reverse();
+  const l=matching.slice(0,bUi.limit);
+  $('bill-count').textContent=invalidDates?'Choose an end date on or after the start date.':`Showing ${l.length} of ${matching.length} bills`;
+  $('bill-more').hidden=l.length>=matching.length;
+  el.innerHTML=l.length?`<table><tr><th>Bill</th><th>Date</th><th>Customer</th><th>Items</th><th>Total</th><th></th></tr>${l.map(s=>`<tr><td>#${s.billNo}</td><td>${s.date}</td><td>${esc(s.name||'Walk-in')}<br><small class="mute">${esc(s.phone)}</small></td><td>${s.lines.reduce((a,x)=>a+x.qty,0)}</td><td><b>${inr(s.total)}</b> <small class="mute">${s.pay}</small></td>
+  <td style="white-space:nowrap"><button class="btn sm" onclick="reprint('${s.id}')">Open</button> <button class="btn sm bad" onclick="delSale('${s.id}')">Delete</button></td></tr>`).join('')}</table>`:`<div class="empty"><b>No bills found</b></div>`;
+}
+function openChatHere(num,message){
+  const n=String(num||'').replace(/\D/g,'').slice(-10);
+  if(!/^\d{10}$/.test(n)){toast('This bill has no valid mobile number','bad');return;}
+  const txt=encodeURIComponent(message);let left=false;
+  const onBlur=()=>{left=true;};window.addEventListener('blur',onBlur,{once:true});
+  location.href='whatsapp://send?phone=91'+n+'&text='+txt;
+  setTimeout(()=>{window.removeEventListener('blur',onBlur);if(!left)window.open('https://api.whatsapp.com/send?phone=91'+n+'&text='+txt,'_blank','noopener');},1800);
+}
+function delSale(id){
+  const s=db.sales.find(x=>x.id===id);if(!s)return;
+  confirmBox('Delete this bill? The items go back into stock and any loyalty stamp from this bill is taken back.','Yes, delete',()=>{
+    window.backend.deleteSale(id).then(deleted=>toast(deleted?'Bill deleted':'This bill was already deleted')).catch(fail);
+  },true);
+}
+
+// ---------- expenses ----------
+pages.Expenses=function(){
+  const m=today().slice(0,7);
+  const list=db.expenses.filter(e=>e.date.startsWith(m));
+  const byType={};list.forEach(e=>byType[e.type]=(byType[e.type]||0)+e.amt);
+  $('main').innerHTML=`<h2 class="title">💸 Expenses</h2><p class="sub">Rent, salary, electricity... Stock you buy is recorded automatically on the Stock page.</p>
+  <div class="qa"><button class="btn" onclick="expenseForm()">➕ Add expense</button></div>
+  <div class="card"><h3>This month: ${inr(list.reduce((a,e)=>a+e.amt,0))}</h3>
+  ${Object.keys(byType).length?`<div class="chips">${Object.entries(byType).map(([k,v])=>`<span class="chip">${esc(k)}: <b>${inr(v)}</b></span>`).join('')}</div>`:''}
+  ${list.length?`<table><tr><th>Date</th><th>Type</th><th>Amount</th><th>Note</th><th></th></tr>${list.slice().reverse().map(e=>`<tr><td>${e.date}</td><td>${esc(e.type)}</td><td><b>${inr(e.amt)}</b></td><td>${esc(e.note)}</td><td><button class="btn sm bad" onclick="delExp('${e.id}')">🗑</button></td></tr>`).join('')}</table>`:'<div class="empty"><b>No expenses this month</b>Click “Add expense” when you pay rent, salary, etc.</div>'}</div>`;
+};
+function expenseForm(){
+  formModal('💸 Add expense',[
+    {id:'date',label:'Date',type:'date',value:today()},
+    {id:'type',label:'Type',opts:['Rent','Salary','Electricity','Transport','Packing','Marketing','Tea/Misc','Other']},
+    {id:'amt',label:'Amount ₹',type:'number',min:1},{id:'note',label:'Note (optional)'}
+  ],'Save expense',v=>{
+    if(!(+v.amt>0)){toast('Enter the amount','bad');return false;}
+    window.backend.addExpense({id:uid(),date:v.date||today(),type:v.type,amt:+v.amt,note:v.note,by:user.email}).catch(fail);toast('Expense added ✔','ok');
+  });
+}
+function delExp(id){confirmBox('Delete this expense?','Yes, delete',()=>{window.backend.deleteExpense(id).catch(fail);},true);}
+
+// ---------- customers ----------
+let cUi={q:''};
+pages.Customers=function(){
+  $('main').innerHTML=`<h2 class="title">👥 Customers</h2><p class="sub">People who gave you their number while billing. Message only those who agreed to updates.</p>
+  <div class="card"><div class="qa"><button class="btn ok" onclick="exportCust(true)">⬇ Download “agreed to updates” list</button><button class="btn gray" onclick="exportCust(false)">⬇ Download all</button><button class="btn ghost" onclick="go('Reminders')">Festival reminders</button></div>
+  <input placeholder="🔍 Search name or number..." value="${esc(cUi.q)}" oninput="cUi.q=this.value;drawCust()" style="margin-bottom:10px"><div id="custtbl"></div>
+  <p class="mute" style="font-size:13px">Tip: send updates through your WhatsApp Channel or WhatsApp Business broadcast list, and remove anyone who asks to stop.</p></div>`;
+  drawCust();
+};
+function drawCust(){
+  const el=$('custtbl');if(!el)return;
+  const q=cUi.q.toLowerCase();
+  const rows=Object.entries(db.customers).map(([p,c])=>{
+    const s=db.sales.filter(x=>x.phone===p);
+    return {p,...c,bills:s.length,spent:s.reduce((a,x)=>a+x.total,0),last:s.length?s[s.length-1].date:''};
+  }).filter(r=>((r.name||'')+r.p).toLowerCase().includes(q)).sort((a,b)=>b.spent-a.spent);
+  el.innerHTML=rows.length?`<table><tr><th>Name</th><th>Mobile</th><th>Bills</th><th>Spent</th><th>Last visit</th><th>Stamps</th><th>Updates OK</th></tr>${rows.map(r=>`<tr><td><b>${esc(r.name||'—')}</b></td><td>${esc(r.p)}</td><td>${r.bills}</td><td>${inr(r.spent)}</td><td>${r.last}</td><td>${db.settings.loyOn?`<div class="stamp-controls"><button class="btn sm gray" aria-label="Remove a stamp" onclick="adjStamp('${esc(r.p)}',-1)">−</button>${loyaltyStamps(stampBalance(r).count,db.settings.loyNeed)}<button class="btn sm gray" aria-label="Add a stamp" onclick="adjStamp('${esc(r.p)}',1)">+</button></div>`:''}</td>
+  <td><input type="checkbox" aria-label="Agreed to WhatsApp offers and updates" style="width:auto" ${hasConfirmedUpdates(r)?'checked':''} onchange="saveCustomerConsent('${esc(r.p)}',this)"></td></tr>`).join('')}</table>`:
+  `<div class="empty"><b>No customers yet</b>Ask for the mobile number while billing: “Sir, I'll send your bill on WhatsApp.”</div>`;
+}
+function adjStamp(p,delta){
+  window.backend.adjustStamps(p,delta,today(),db.settings.loyDays).then(n=>toast('Stamps: '+n,'ok')).catch(fail);
+}
+function hasConfirmedUpdates(customer){return customer?.consent===true&&customer?.consentConfirmed===true;}
+async function saveCustomerConsent(phone,field){
+  try{await window.backend.setConsent(phone,field.checked);toast('Updated','ok');}
+  catch(error){field.checked=!field.checked;fail(error);}
+}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();}
+function exportCust(onlyOk){
+  const rows=Object.entries(db.customers).filter(([p,c])=>!onlyOk||hasConfirmedUpdates(c));
+  if(!rows.length){toast('No customers to download yet','bad');return;}
+  download('customers.csv','Name,Mobile\n'+rows.map(([p,c])=>`"${(c.name||'').replace(/"/g,'""')}",${p}`).join('\n'),'text/csv');
+}
+
+// ---------- festivals 2027-2037 ----------
+// Fixed-date days are exact for every year. Lunar-calendar festivals change every year:
+// 2027-2030 below were taken from published Indian calendars; for later years add/edit with "+ Add festival" using your local panchang.
+const FEST_FIXED=[['01-01',"New Year's Day"],['01-14','Makar Sankranti / Pongal'],['01-26','Republic Day'],['02-14',"Valentine's Day"],['04-14','Ambedkar Jayanti / Tamil New Year'],['08-15','Independence Day'],['10-02','Gandhi Jayanti'],['11-14',"Children's Day"],['12-25','Christmas']];
+const FEST_LUNAR=[
+['2027-03-23','Holi'],['2027-09-04','Ganesh Chaturthi'],['2027-10-09','Dussehra'],['2027-10-29','Diwali'],
+['2028-03-11','Holi'],['2028-08-23','Ganesh Chaturthi'],['2028-09-27','Dussehra'],['2028-10-17','Diwali'],
+['2029-03-01','Holi'],['2029-09-11','Ganesh Chaturthi'],['2029-10-16','Dussehra'],['2029-11-05','Diwali'],
+['2030-03-20','Holi'],['2030-09-01','Ganesh Chaturthi'],['2030-10-06','Dussehra'],['2030-10-26','Diwali']];
+function allFest(){
+  const l=[];
+  for(let y=2026;y<=2037;y++)FEST_FIXED.forEach(([md,n])=>l.push({id:festSafeId(y+'-'+md+n),d:y+'-'+md,n}));
+  FEST_LUNAR.forEach(([d,n])=>l.push({id:festSafeId(d+n),d,n}));
+  Object.entries(db.settings.customFest||{}).forEach(([id,f])=>{if(id===festSafeId(id)&&f&&f.d&&f.n)l.push({id,d:f.d,n:f.n,custom:true});});
+  return l.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
+}
+function festWeek(f){const t0=new Date(today()+'T00:00:00Z').getTime(),fd=new Date(f.d+'T00:00:00Z').getTime();return Math.abs(fd-t0)<=3*864e5;}
+function festSafeId(id){return id.replace(/[^A-Za-z0-9_-]/g,'_');}
+function saveOffer(id,v){const o={};o[festSafeId(id)]=v.trim();window.backend.saveSettings({offers:o}).then(()=>toast('Offer saved ✔','ok')).catch(fail);}
+function addFest(){
+  const d=prompt('Festival date (YYYY-MM-DD), e.g. 2031-11-09');if(!d)return;
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||isNaN(new Date(d+'T00:00:00Z'))){toast('Date must look like 2031-11-09','bad');return;}
+  const n=prompt('Festival name');if(!n||!n.trim())return;
+  const id='c'+Date.now(),o={};o[id]={d,n:n.trim()};
+  window.backend.saveSettings({customFest:o}).then(()=>{toast('Festival added ✔','ok');go('Settings');}).catch(fail);
+}
+function delFest(id){confirmBox('Remove this festival from the list?','Yes, remove',()=>{
+  window.backend.deleteSettingKey('customFest',id).then(()=>{toast('Removed','ok');go('Settings');}).catch(fail);},true);}
+function festCard(){
+  const list=allFest().filter(f=>f.d>=stampExpiryDate(today(),-3)),offers=db.settings.offers||{};
+  return `<div class="card"><h3>🎉 Festivals 2027–2037 &amp; offers</h3>
+  <p class="mute" style="margin-top:0">Write your offer for each festival (e.g. “Buy 2 shirts get 10% off”). The festival week is shown on your Home page. Fixed-date days are exact; for lunar festivals (Holi, Diwali, Eid, Ugadi…) check your panchang and use <b>+ Add festival</b> to add or correct dates.</p>
+  <div class="qa"><button class="btn ghost" onclick="addFest()">+ Add festival</button></div>
+  <div style="max-height:420px;overflow:auto"><table><tr><th>Date</th><th>Festival</th><th>My offer / note</th><th></th></tr>${list.map(f=>`<tr style="${festWeek(f)?'background:#fef3c7':''}"><td style="white-space:nowrap">${f.d}${festWeek(f)?'<br><small><b>THIS WEEK</b></small>':''}</td><td>${esc(f.n)}</td>
+  <td><input value="${esc(offers[festSafeId(f.id)]||'')}" placeholder="Type your offer…" onchange="saveOffer('${esc(f.id)}',this.value)"></td>
+  <td>${f.custom?`<button class="btn sm bad" onclick="delFest('${esc(f.id)}')">✕</button>`:''}</td></tr>`).join('')}</table></div></div>`;
+}
+function festBanner(){
+  const offers=db.settings.offers||{},w=allFest().filter(festWeek);
+  return w.length?`<div class="card" style="background:#fef3c7;border-color:#f59e0b">🎉 <b>Festival week:</b> ${w.map(f=>`${esc(f.n)} (${f.d})${offers[festSafeId(f.id)]?` — <b>${esc(offers[festSafeId(f.id)])}</b>`:' — <i>no offer set (Settings → Festivals)</i>'}`).join('<br>')}</div>`:'';
+}
+
+// ---------- festival reminders ----------
+let reminderFestival='';
+function upcomingReminders(){
+  return allFest().filter(f=>f.d>=today()).map(f=>({...f,remindOn:stampExpiryDate(f.d,-7)}));
+}
+function reminderMessage(f,campaign,name=''){
+  const stock=campaign.stock.trim();
+  return [name?`Hi ${name},`:'Hi!',`New arrivals for ${f.n} are here at N4U Style Hub ✨`,'',stock,'',
+    'Watch our new reels',...campaign.reels,'','Visit us at '+(db.settings.address||db.settings.place)+'.',
+    'Reply STOP if you’d like to stop receiving shop updates.'].join('\n');
+}
+function readFestivalReminder(){
+  return {stock:$('festival-stock').value.trim(),reels:$('festival-reels').value.split(/\s+/).filter(Boolean),days:Number($('festival-days').value)};
+}
+pages.Reminders=function(){
+  const upcoming=upcomingReminders();
+  const festival=upcoming.find(f=>f.id===reminderFestival)||upcoming.find(f=>f.remindOn===today())||upcoming[0];
+  reminderFestival=festival?.id||'';
+  $('main').innerHTML=`<h2 class="title">Festival Reminders</h2><p class="sub">Prepare a WhatsApp update for recent shoppers who agreed to offers and new-stock messages.</p>`;
+  if(!festival){$('main').insertAdjacentHTML('beforeend','<div class="card">Add an upcoming festival in Settings &amp; Backup.</div>');return;}
+  const campaign=db.settings.festivalReminders?.[festival.id]||{stock:'',reels:[],days:90};
+  $('main').insertAdjacentHTML('beforeend',`<form class="card festival-reminder" onsubmit="saveFestivalReminder(event)">
+    <div class="row"><label class="f">Festival<select id="reminder-festival" onchange="reminderFestival=this.value;pages.Reminders()">${upcoming.map(f=>`<option value="${esc(f.id)}" ${f.id===festival.id?'selected':''}>${esc(f.n)} · ${readableDate(f.d)}</option>`).join('')}</select></label>
+    <label class="f">Recent purchase window in days<input id="festival-days" type="number" min="1" step="1" value="${esc(campaign.days)}" required></label></div>
+    <p class="mute">Reminder date <strong>${readableDate(festival.remindOn)}</strong> · Seven days before ${esc(festival.n)}</p>
+    <label class="f">New stocks<textarea id="festival-stock" rows="3" maxlength="500" placeholder="What’s new in the shop?" required>${esc(campaign.stock)}</textarea></label>
+    <label class="f">Instagram Reel links<textarea id="festival-reels" rows="2" maxlength="1500" placeholder="Paste one Reel link per line" required>${esc(campaign.reels.join('\n'))}</textarea></label>
+    <button class="btn" type="submit">Save reminder draft</button></form>
+    <section class="card" id="festival-recipients" aria-live="polite"></section>`);
+  drawFestivalRecipients();
+};
+function validReel(url){
+  return /^https:\/\/(?:www\.)?instagram\.com\/(?:reel|reels|share\/reel)\/[A-Za-z0-9_-]+\/?(?:\?[^\s]*)?$/.test(url);
+}
+async function saveFestivalReminder(event){
+  event.preventDefault();
+  const campaign=readFestivalReminder();
+  if(!Number.isSafeInteger(campaign.days)||campaign.days<1||!/^\d{4}-\d\d-\d\d$/.test(stampExpiryDate(today(),1-campaign.days))){
+    toast('Enter a valid whole number of days for recent purchases.','bad');return;
+  }
+  if(!campaign.stock||!campaign.reels.length||!campaign.reels.every(validReel)){
+    toast('Enter the new stock details and valid Instagram Reel links.','bad');return;
+  }
+  try{
+    await window.backend.saveSettings({festivalReminders:{[reminderFestival]:campaign}});
+    toast('Reminder draft saved','ok');
+  }catch(error){fail(error);}
+}
+function drawFestivalRecipients(){
+  const panel=$('festival-recipients');
+  const festival=upcomingReminders().find(f=>f.id===reminderFestival);
+  if(!panel||!festival)return;
+  const campaign=db.settings.festivalReminders?.[festival.id];
+  const date=today();
+  const since=stampExpiryDate(date,1-(campaign?.days||90));
+  const latest=new Map();
+  for(const sale of db.sales){
+    if(sale.date>=since&&sale.date<=date&&sale.total>0&&/^\d{10}$/.test(sale.phone??'')&&hasConfirmedUpdates(db.customers[sale.phone])&&sale.date>(latest.get(sale.phone)||''))latest.set(sale.phone,sale.date);
+  }
+  const customers=[...latest].sort((a,b)=>b[1].localeCompare(a[1]));
+  const ready=campaign&&date>=festival.remindOn&&date<festival.d;
+  panel.innerHTML=`<h3>${customers.length} recent ${customers.length===1?'shopper':'shoppers'} agreed to updates</h3>
+    ${campaign?`<details><summary>Preview WhatsApp message</summary><pre class="reminder-preview">${esc(reminderMessage(festival,campaign))}</pre></details>`:'<p class="mute">Save the new stocks and Reel links to prepare your message.</p>'}
+    ${ready?`<p class="mute">Open each draft in WhatsApp Business and tap Send.</p><div class="reminder-list">${customers.map(([phone,last])=>{
+      const name=db.customers[phone].name;
+      const link=whatsAppBusinessIntent(phone,reminderMessage(festival,campaign,name));
+      return `<div><span><b>${esc(name||phone)}</b><small>Last purchase ${readableDate(last)}</small></span><a class="btn ghost" href="${esc(link)}">Open WhatsApp draft</a></div>`;
+    }).join('')}</div>`:date<festival.remindOn?`<p class="mute">Customer drafts open from ${readableDate(festival.remindOn)}.</p>`:'<p class="mute">Choose an upcoming festival with a saved draft to open customer messages.</p>'}
+    ${!customers.length?`<p class="mute">Record each customer’s permission in <button class="link-btn" onclick="go('Customers')">Customers</button> after they agree to updates.</p>`:''}`;
+}
+async function openChristmasReminderTest(){
+  const signedIn=user;
+  try{
+    const test=await window.backend.readWhatsAppTest();
+    if(user!==signedIn||tab!=='Reminders'||new URLSearchParams(location.hash.slice(1)).get('test')!=='christmas-reminder')return;
+    if(!/^\d{10}$/.test(test?.phone??'')){toast('The WhatsApp test number is not set up.','bad');return;}
+    const campaign={stock:'New shirts and pants have arrived. Drop by to see the latest styles.',reels:['https://www.instagram.com/reel/N4USample01/']};
+    const message='TEST REMINDER — preview only\n\n'+reminderMessage({n:'Christmas'},campaign,db.customers[test.phone]?.name);
+    closeModals();
+    openModal(`<h3>Christmas reminder test</h3><p class="mute">To +91 ${esc(test.phone)}. The Reel link is a placeholder.</p>
+      <pre class="reminder-preview">${esc(message)}</pre>
+      <div class="actions"><button class="btn gray" onclick="closeModals()">Close</button>
+      <a class="btn ok" style="text-decoration:none" href="${esc(whatsAppBusinessIntent(test.phone,message))}">Open in WhatsApp Business</a></div>`);
+  }catch(error){fail(error);}
+}
+
+// ---------- settings ----------
+pages.Settings=function(){
+  const s=db.settings;
+  $('main').innerHTML=`<h2 class="title">⚙️ Settings & Backup</h2><p class="sub">Set up your shop once. Signed in as ${esc(user.email)}.</p>
+  ${matchMedia('(display-mode: standalone)').matches?'':`<div class="card"><h3>Install on your phone</h3>
+   <p class="mute">Open N4U in Chrome. In the ⋮ menu, choose Install or Add to Home screen.</p>
+   <button class="btn hidden" data-install-app onclick="installN4U()">Install app</button></div>`}
+  <div class="card"><h3>🏪 Shop details</h3><div class="row">
+   <label class="f">Shop name<input id="set1" value="${esc(s.shop)}"></label><label class="f">Place<input id="set2" value="${esc(s.place)}"></label>
+   <label class="f">Shop phone<input id="set3" value="${esc(s.phone)}"></label></div>
+   <div class="row" style="margin-top:12px"><label class="f">Shop address<input id="set-address" value="${esc(s.address)}" autocomplete="street-address"></label></div>
+   <div class="row" style="margin-top:12px"><label class="f">WhatsApp Channel link<input id="set5" value="${esc(s.wa)}" placeholder="https://whatsapp.com/channel/..."></label>
+   <label class="f">Instagram link<input id="set6" value="${esc(s.insta)}" placeholder="https://instagram.com/..."></label>
+   <label class="f">Default GST % (0 if none)<input id="set4" type="number" value="${s.gst}"></label></div>
+   <div class="row" style="margin-top:12px"><label class="f">WhatsApp group invite link<input id="set11" type="url" value="${esc(s.waGroup)}" placeholder="https://chat.whatsapp.com/..." aria-describedby="group-invite-help"></label></div>
+   <p class="mute" id="group-invite-help" style="font-size:13px">The saved group invite is included with each WhatsApp bill.</p>
+   <p class="mute" style="font-size:13px">GST is treated as already included in your selling price. Ask your accountant before using these as official GST invoices.</p></div>
+  <div class="card"><h3>⭐ Loyalty card</h3><div class="row">
+   <label class="f" style="flex-direction:row;align-items:center;gap:8px;flex:none"><input type="checkbox" id="set7" style="width:auto" ${s.loyOn?'checked':''}> Turn ON</label>
+   <label class="f">Stamps needed<input id="set8" type="number" min="1" value="${s.loyNeed}"></label>
+   <label class="f">Reward ₹ off<input id="set9" type="number" min="0" value="${s.loyReward}"></label>
+   <label class="f">Min bill for a stamp ₹ (0 for any paid bill)<input id="set10" type="number" min="0" value="${s.loyMin}"></label>
+   <label class="f">Stamp validity in days (0 for no expiry)<input id="stamp-days" type="number" min="0" step="1" value="${esc(s.loyDays)}"></label>
+   <label class="f">Shop time zone<select id="shop-time-zone">${shopTimeZones.map(z=>`<option ${z===tzName()?'selected':''}>${z}</option>`).join('')}</select></label></div>
+   <p class="mute" style="font-size:13px">Validity applies to new stamps. Each stamp keeps the expiry date it was issued with.</p>
+   <div style="margin-top:14px"><button class="btn ok" onclick="saveSet()">Save settings</button></div></div>
+  ${festCard()}
+  <div class="card"><h3>💾 Backup copy</h3>
+   <p style="margin-top:0">Your data is stored safely online and shared by all your logged-in devices. ${s.lastBackup?`Last backup file: <b>${esc(s.lastBackup)}</b>.`:'<b>You have not downloaded a backup file yet.</b>'} A spare copy on a pen drive is still a good habit.</p>
+   <div class="qa" style="margin-bottom:0"><button class="btn ok" onclick="doBackup()">⬇ Download backup</button>
+   <label class="btn gray" style="display:inline-block">⬆ Restore from backup<input type="file" accept=".json" style="display:none" onchange="restoreDb(this.files[0])"></label>
+   <button class="btn ghost" onclick="exportSales()">📊 Sales report (for Excel)</button></div></div>`;
+};
+function showLinkedPage(){
+  if(!user||!ready)return;
+  const params=new URLSearchParams(location.hash.slice(1));
+  if(params.get('test')==='christmas-reminder'){go('Reminders');void openChristmasReminderTest();return;}
+  if(params.has('festival-reminders')){go('Reminders');return;}
+  const id=params.get('bill');
+  if(!id)return;
+  const sale=db.sales.find(s=>s.id===id);
+  if(!sale){toast('That bill could not be found.','bad');return;}
+  go('Bills');showBill(sale,false);
+}
+window.addEventListener('hashchange',showLinkedPage);
+function saveSet(){
+  const waGroup=$('set11').value.trim();
+  const loyDays=Number($('stamp-days').value);
+  if(!Number.isSafeInteger(loyDays)||loyDays<0||!/^\d{4}-\d\d-\d\d$/.test(stampExpiryDate(today(),loyDays))){
+    toast('Enter a valid whole number of days, or 0 for no expiry.','bad');$('stamp-days').focus();return;
+  }
+  if(waGroup&&!whatsAppGroupLink.test(waGroup)){
+    toast('Enter a WhatsApp group invite link starting with https://chat.whatsapp.com/','bad');
+    $('set11').focus();return;
+  }
+  const s={shop:$('set1').value,place:$('set2').value,address:$('set-address').value.trim(),phone:$('set3').value,gst:Math.min(100,Math.max(0,+$('set4').value||0)),wa:$('set5').value,insta:$('set6').value,
+    waGroup,loyOn:$('set7').checked,loyNeed:Math.max(1,Math.round(+$('set8').value||5)),loyReward:Math.max(0,+$('set9').value||0),loyMin:Math.max(0,+$('set10').value||0),loyDays,tz:$('shop-time-zone').value};
+  window.backend.saveSettings(s).then(()=>toast('Settings saved ✔','ok')).catch(fail);
+}
+function doBackup(){
+  window.backend.saveSettings({lastBackup:today()}).catch(fail);
+  download('N4u-backup-'+today()+'.json',JSON.stringify(db),'application/json');toast('Backup downloaded. Keep it safe!','ok');
+}
+function restoreDb(f){if(!f)return;confirmBox('Restore from this backup file? Items, bills, expenses and customers in the file will be added back (existing ones with the same ID are overwritten).','Yes, restore',()=>{
+  const r=new FileReader();r.onload=async()=>{try{const d=JSON.parse(r.result);if(!d.items||!d.sales)throw new Error('That is not a valid backup file');
+    toast('Restoring… please wait');await window.backend.restoreAll(d);toast('Data restored ✔','ok');}catch(e){fail(e);}};r.readAsText(f);},true);}
+function exportSales(){
+  if(!db.sales.length){toast('No sales yet','bad');return;}
+  let t='Bill,Date,Customer,Mobile,Item,Qty,Price,Bill Total,Payment\n';
+  db.sales.forEach(s=>s.lines.forEach(l=>t+=`${s.billNo},${s.date},"${s.name}",${s.phone},"${l.name}",${l.qty},${l.price},${s.total},${s.pay}\n`));
+  download('sales.csv',t,'text/csv');
+}
+
+window.addEventListener('backend-ready',boot);
+if(window.backend)boot();
+</script>
+
+<!-- ================= FIREBASE BACKEND ================= -->
+<script type="module">
+/* ---- STEP: paste your own Firebase settings here (see SETUP.md). They are not secrets;
+        the real protection is the login + the rules in firestore.rules ---- */
+const firebaseConfig={
+  apiKey:"AIzaSyAr12CQoTHULQ3UMUz-N1QPmZs4dlnI-90",
+  authDomain:"n4u-style-hub.firebaseapp.com",
+  projectId:"n4u-style-hub",
+  appId:"1:926075968276:web:195f3260d1deba14538001"
+};
+
+if(firebaseConfig.apiKey.startsWith('PASTE')){
+  window.backend={configured:false};
+}else{
+ try{
+  const V='10.14.1',B='https://www.gstatic.com/firebasejs/'+V+'/';
+  const {initializeApp}=await import(B+'firebase-app.js');
+  const A=await import(B+'firebase-auth.js');
+  const F=await import(B+'firebase-firestore.js');
+  const app=initializeApp(firebaseConfig);
+  const auth=A.getAuth(app);
+  const fs=F.getFirestore(app);          // memory cache only: nothing is kept on the device after logout
+  const {doc,collection,onSnapshot,getDoc,setDoc,updateDoc,deleteDoc,writeBatch,runTransaction,increment}=F;
+  let unsubs=[];
+  const niceAuthError=e=>{
+    const c=e&&e.code||'';
+    if(['auth/invalid-credential','auth/wrong-password','auth/user-not-found','auth/invalid-email'].includes(c))return new Error('Wrong email or password');
+    if(c==='auth/too-many-requests')return new Error('Too many tries. Please wait a few minutes and try again.');
+    if(c==='auth/network-request-failed')return new Error('No internet connection');
+    if(c==='auth/user-disabled')return new Error('This account has been disabled');
+    return new Error('Login failed. Please try again.');
+  };
+  window.backend={
+    configured:true,
+    async readWhatsAppTest(){return (await getDoc(doc(fs,'meta','whatsappTest'))).data();},
+    onAuth:cb=>A.onAuthStateChanged(auth,cb),
+    signIn:async(e,p)=>{try{await A.signInWithEmailAndPassword(auth,e,p);}catch(err){throw niceAuthError(err);}},
+    signOut:()=>A.signOut(auth),
+    resetPassword:async e=>{try{await A.sendPasswordResetEmail(auth,e);}catch(err){if(err.code==='auth/invalid-email')throw new Error('That email looks wrong');/* do not reveal whether account exists */}},
+    subscribe(cb,errCb){
+      this.unsubscribe();
+      const col=(name,key)=>onSnapshot(collection(fs,name),sn=>{
+        if(key==='customers'){const o={};sn.docs.forEach(d=>o[d.id]=d.data());cb(key,o);}
+        else cb(key,sn.docs.map(d=>({...d.data(),id:d.id})));
+      },errCb);
+      const one=(path,key)=>onSnapshot(doc(fs,'meta',path),sn=>cb(key,sn.exists()?sn.data():{}),errCb);
+      unsubs=[col('items','items'),col('sales','sales'),col('expenses','expenses'),col('purchases','purchases'),col('customers','customers'),one('settings','settings'),one('counters','counters')];
+    },
+    unsubscribe(){unsubs.forEach(u=>{try{u();}catch(e){}});unsubs=[];},
+
+    async addItem(it,purchase){
+      const b=writeBatch(fs);b.set(doc(fs,'items',it.id),it);
+      if(purchase)b.set(doc(fs,'purchases',purchase.id),purchase);
+      await b.commit();
+    },
+    updateItem:(id,patch)=>updateDoc(doc(fs,'items',id),patch),
+    deleteItem:id=>deleteDoc(doc(fs,'items',id)),
+    async restock(id,q,c,purchase){
+      const b=writeBatch(fs);
+      b.update(doc(fs,'items',id),{qty:increment(q),cost:c});
+      b.set(doc(fs,'purchases',purchase.id),purchase);
+      await b.commit();
+    },
+    addExpense:e=>setDoc(doc(fs,'expenses',e.id),e),
+    deleteExpense:id=>deleteDoc(doc(fs,'expenses',id)),
+    setConsent:(p,v)=>updateDoc(doc(fs,'customers',p),{consent:v,consentConfirmed:v}),
+    adjustStamps(p,delta,date,days){
+      return runTransaction(fs,async tx=>{
+        const ref=doc(fs,'customers',p);
+        const snapshot=await tx.get(ref);
+        if(!snapshot.exists())throw new Error('Customer no longer exists');
+        const {count,expires}=stampBalance(snapshot.data(),date);
+        const stamps=Math.max(0,count+delta);
+        if(delta<0)expires.shift();
+        if(delta>0&&days>0)expires.push(stampExpiryDate(date,days));
+        tx.set(ref,{stamps,stampExpiries:expires},{merge:true});
+        return stamps;
+      });
+    },
+    deleteSettingKey:(field,key)=>updateDoc(doc(fs,'meta','settings'),{[field+'.'+key]:F.deleteField()}),
+    saveSettings:s=>setDoc(doc(fs,'meta','settings'),s,{merge:true}),
+
+    // Saves a bill safely even if two devices bill at the same time:
+    // stock check, stock cut, bill number and loyalty stamps all happen together.
+    saveBill(sale,{redeem,loy}){
+      return runTransaction(fs,async tx=>{
+        const cRef=doc(fs,'meta','counters');
+        const cSnap=await tx.get(cRef);
+        const n=(cSnap.exists()&&cSnap.data().nextBill)||1;
+        const itemRefs=sale.lines.map(l=>doc(fs,'items',l.itemId));
+        const itemSnaps=await Promise.all(itemRefs.map(r=>tx.get(r)));
+        let custRef=null,cust={};
+        if(sale.phone){custRef=doc(fs,'customers',sale.phone);const cs=await tx.get(custRef);cust=cs.exists()?cs.data():{};}
+        itemSnaps.forEach((sn,i)=>{
+          const l=sale.lines[i];
+          if(!sn.exists())throw new Error(l.name+' was removed from stock');
+          if(sn.data().qty<l.qty)throw new Error('Only '+sn.data().qty+' left of '+l.name);
+        });
+        const out={...sale,billNo:n,consent:cust.consent===true};
+        if(sale.phone){
+          let {count:stamps,expires:stampExpiries}=stampBalance(cust,sale.date);
+          if(loy.on){
+            if(redeem){if(stamps<loy.need)throw new Error('The loyalty reward is not available. Untick it and try again.');stamps-=loy.need;out.stampsUsed=loy.need;out.usedExpiries=stampExpiries.slice(0,loy.need);stampExpiries=stampExpiries.slice(loy.need);out.rewardUsed=loy.reward;}
+            if(sale.total>0&&sale.total>=loy.min){
+              stamps+=1;out.stampEarned=true;
+              if(loy.days>0){const ex=stampExpiryDate(sale.date,loy.days);out.stampExpiry=ex;stampExpiries.push(ex);}
+            }
+          }
+          out.stamps=stamps;
+          if(stampExpiries.length)out.nextStampExpiry=stampExpiries.slice().sort()[0];
+          tx.set(custRef,{name:sale.name||cust.name||'',firstSeen:cust.firstSeen||sale.date,stamps,stampExpiries},{merge:true});
+        }
+        tx.set(cRef,{nextBill:n+1},{merge:true});
+        tx.set(doc(fs,'sales',sale.id),out);
+        itemSnaps.forEach((sn,i)=>tx.update(itemRefs[i],{qty:sn.data().qty-sale.lines[i].qty}));
+        return out;
+      });
+    },
+    deleteSale(id){
+      return runTransaction(fs,async tx=>{
+        const saleRef=doc(fs,'sales',id);
+        const saleSnap=await tx.get(saleRef);
+        if(!saleSnap.exists())return false;
+        const sale=saleSnap.data();
+        const refs=sale.lines.map(l=>doc(fs,'items',l.itemId));
+        const snaps=await Promise.all(refs.map(r=>tx.get(r)));
+        const custRef=sale.phone?doc(fs,'customers',sale.phone):null;
+        const custSnap=custRef?await tx.get(custRef):null;
+        snaps.forEach((sn,i)=>{if(sn.exists())tx.update(refs[i],{qty:sn.data().qty+sale.lines[i].qty});});
+        // take back the stamp this bill earned, and give back stamps it used for a reward
+        if(custSnap&&custSnap.exists()&&(sale.stampEarned||sale.stampsUsed)){
+          const c=custSnap.data();let stamps=c.stamps||0;let ex=Array.isArray(c.stampExpiries)?c.stampExpiries.slice():[];
+          if(sale.stampEarned){stamps=Math.max(0,stamps-1);if(sale.stampExpiry){const k=ex.indexOf(sale.stampExpiry);if(k>=0)ex.splice(k,1);}}
+          if(sale.stampsUsed){stamps+=sale.stampsUsed;ex=ex.concat(sale.usedExpiries||[]);}
+          tx.set(custRef,{stamps,stampExpiries:ex},{merge:true});
+        }
+        tx.delete(saleRef);
+        return true;
+      });
+    },
+    async restoreAll(d){
+      const ops=[];
+      (d.items||[]).forEach(x=>ops.push([doc(fs,'items',x.id),x]));
+      (d.sales||[]).forEach(x=>ops.push([doc(fs,'sales',x.id),x]));
+      (d.expenses||[]).forEach(x=>ops.push([doc(fs,'expenses',x.id),x]));
+      (d.purchases||[]).forEach(x=>ops.push([doc(fs,'purchases',x.id),x]));
+      Object.entries(d.customers||{}).forEach(([p,c])=>ops.push([doc(fs,'customers',p),{...c,stampExpiries:c.stampExpiries??[]}]));
+      const next=(d.counters&&d.counters.nextBill)||(d.settings&&d.settings.nextBill)||((d.sales||[]).reduce((m,s)=>Math.max(m,s.billNo||0),0)+1);
+      ops.push([doc(fs,'meta','counters'),{nextBill:next}]);
+      if(d.settings){const s={...d.settings};delete s.nextBill;ops.push([doc(fs,'meta','settings'),s]);}
+      for(let i=0;i<ops.length;i+=400){
+        const b=writeBatch(fs);ops.slice(i,i+400).forEach(([r,v])=>b.set(r,v,{merge:true}));await b.commit();
+      }
+    }
+  };
+ }catch(e){
+  console.error(e);
+  window.backend={configured:true,loadError:e};
+  window.backend.onAuth=()=>{document.getElementById('bootmsg').textContent='Could not load the online service. Check your internet connection and reload the page.';};
+ }
+}
+window.dispatchEvent(new Event('backend-ready'));
+</script>
+</body>
+</html>

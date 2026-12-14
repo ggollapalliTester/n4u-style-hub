@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>WhatsApp receipt · N4U Style Hub</title>
+  <style>
+    body{margin:0;padding:24px 16px;background:#f7f5f2;color:#28232a;font:16px/1.5 system-ui,sans-serif}
+    main{max-width:460px;margin:24px auto;background:#fff;border:1px solid #e8e2e6;border-radius:16px;padding:22px}
+    h1{font-size:24px;margin:0 0 4px}p{margin:8px 0;color:#625d68}
+    pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:#f4edf3;border-radius:12px;padding:14px}
+    #handoff-qr{display:block;margin:14px auto;width:min(100%,320px);height:auto;image-rendering:pixelated}
+    #handoff-qr[hidden]{display:none}
+    a:not([hidden]){display:block;background:#137454;color:#fff;text-align:center;padding:12px;text-decoration:none;border-radius:10px;font-weight:650}
+  </style>
+</head>
+<body>
+  <main id="handoff">
+    <h1>N4U Style Hub Nandyala</h1>
+    <p id="handoff-recipient"></p>
+    <img id="handoff-qr" alt="Scan on the shop phone to open this WhatsApp receipt" hidden>
+    <pre id="handoff-draft" hidden></pre>
+    <a id="handoff-open" hidden>Open WhatsApp Business</a>
+    <p id="handoff-note" role="status"></p>
+  </main>
+  <script src="/whatsapp-receipt.js"></script>
+</body>
+</html>
