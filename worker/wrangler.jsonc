@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "n4u-whatsapp-billing",
+  "main": "index.js",
+  "compatibility_date": "2026-12-13",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "FIREBASE_PROJECT": "n4u-style-hub",
+    "WHATSAPP_GRAPH_VERSION": "v27.0"
+  },
+  "d1_databases": [{
+    "binding": "BILL_SENDS",
+    "database_name": "n4u-whatsapp-sends",
+    "database_id": "61e47fc5-111a-4955-aebb-bdb6e8f0dbbf"
+  }]
+}
